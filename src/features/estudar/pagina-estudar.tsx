@@ -260,7 +260,7 @@ export function PaginaEstudar({ dados }: { dados: DadosEstudar }) {
             <p className="mb-3 text-sm text-muted-foreground">
               {leiSeca.artigos.length} {leiSeca.artigos.length === 1 ? "artigo" : "artigos"}, sem os trechos revogados. Leia procurando o que o resumo marcou em negrito.
             </p>
-            <div className="grid gap-3 lg:grid-cols-2">
+            <div className="grid items-start gap-3 lg:grid-cols-2">
               {leiSeca.artigos.map((a) => (
                 <CartaoArtigo key={`${a.numero.n}-${a.numero.s}`} artigo={a} cor={topico.cor} />
               ))}
