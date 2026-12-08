@@ -512,7 +512,6 @@ function Caderno({ inicial, onEntregue }: { inicial: Andamento; onEntregue: (r: 
         toast.error(r.erro, { description: "Suas marcações continuam salvas neste aparelho. Tente entregar de novo." });
         return;
       }
-      for (const c of r.conquistas) toast.success(`Conquista desbloqueada: ${c.titulo}`, { description: c.descricao });
       onEntregue({ id: r.id });
     } finally {
       setEntregando(false);

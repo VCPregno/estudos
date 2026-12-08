@@ -36,10 +36,9 @@ export interface ProgressoDia {
 export interface EntradaPainel {
   modo: "demo" | "real";
   hoje: DataISO;
-  ofensiva: { atual: number; recorde: number; ativoHoje: boolean };
   metaDiariaMin: number;
   progresso: ProgressoDia[];
-  flashcardsDevidos: number;
+  revisoesAtrasadas: number;
   /** já existe edital importado (para orientar o próximo passo quando não há ciclo) */
   temEdital?: boolean;
   ciclo: null | {
@@ -101,12 +100,11 @@ export interface DashboardData {
   modo: "demo" | "real";
   temEdital: boolean;
   hoje: DataISO;
-  ofensiva: EntradaPainel["ofensiva"];
   metaDiariaMin: number;
   estudadoHojeSeg: number;
   semana: { segundos: number; questoes: number; certas: number };
   serie14: { dia: DataISO; certas: number; erradas: number }[];
-  flashcardsDevidos: number;
+  revisoesAtrasadas: number;
   sessaoHoje: { itens: ItemPainel[]; capacidadeMin: number } | null;
   agendaSemana: DiaSemanaPainel[];
   ciclo: { fatias: FatiaCiclo[]; volta: number; blocoMin: number; modo: ConfigCiclo["modo"] } | null;
@@ -314,12 +312,11 @@ export function montarPainel(e: EntradaPainel): DashboardData {
     modo: e.modo,
     temEdital: e.temEdital ?? e.ciclo !== null,
     hoje: e.hoje,
-    ofensiva: e.ofensiva,
     metaDiariaMin: metaDoDia,
     estudadoHojeSeg,
     semana,
     serie14,
-    flashcardsDevidos: e.flashcardsDevidos,
+    revisoesAtrasadas: e.revisoesAtrasadas,
     sessaoHoje,
     agendaSemana,
     ciclo,

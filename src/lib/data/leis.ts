@@ -2,7 +2,7 @@ import "server-only";
 import { supabaseConfigurado } from "@/lib/env";
 import type { Marcacao } from "@/lib/leis";
 import { usuarioAtual } from "@/lib/supabase/server";
-import { type OpcaoDisciplina, carregarDisciplinasComTopicos } from "./flashcards";
+import { type OpcaoDisciplina, carregarDisciplinasComTopicos } from "./disciplinas";
 
 export interface LeiResumo {
   id: string;

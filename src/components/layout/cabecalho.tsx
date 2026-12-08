@@ -1,8 +1,6 @@
-import { Suspense } from "react";
 import Link from "next/link";
 import { BookOpenText } from "lucide-react";
 import { TimerSessao } from "@/components/timer/timer-sessao";
-import { Ofensiva, OfensivaCarregando } from "@/components/gamificacao/ofensiva";
 import { AlternarTema } from "./alternar-tema";
 import { BotaoSidebar } from "./sidebar-oculta";
 
@@ -17,9 +15,6 @@ export function Cabecalho() {
       </Link>
       <div className="ml-auto flex min-w-0 items-center gap-2 md:gap-3">
         <TimerSessao />
-        <Suspense fallback={<OfensivaCarregando />}>
-          <Ofensiva />
-        </Suspense>
         <AlternarTema />
       </div>
     </header>

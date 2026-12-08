@@ -10,15 +10,12 @@ import {
   LogOut,
   CalendarRange,
   FileUp,
-  GalleryVerticalEnd,
   ListChecks,
-  Network,
   PenLine,
   Scale,
   Sun,
   TableProperties,
   Timer,
-  Trophy,
 } from "lucide-react";
 import { assinarUrlQuestoes, lerUrlQuestoes } from "@/features/questoes/estado-sessao";
 import { cn } from "@/lib/utils";
@@ -27,14 +24,11 @@ export const ITENS_NAV = [
   { href: "/", rotulo: "Meu Dia", icone: Sun, mobile: true },
   { href: "/questoes", rotulo: "Questões", icone: ListChecks, mobile: true },
   { href: "/simulados", rotulo: "Simulados", icone: Timer, mobile: false },
-  { href: "/flashcards", rotulo: "Flashcards", icone: GalleryVerticalEnd, mobile: false },
   { href: "/leis", rotulo: "Leis secas", icone: Scale, mobile: false },
   { href: "/redacao", rotulo: "Redação", icone: PenLine, mobile: false },
-  { href: "/mapas", rotulo: "Mapas e esquemas", icone: Network, mobile: false },
   { href: "/cronograma", rotulo: "Cronograma", icone: CalendarRange, mobile: true },
   { href: "/ementa", rotulo: "Ementa", icone: TableProperties, mobile: true },
   { href: "/editais", rotulo: "Editais", icone: FileUp, mobile: false },
-  { href: "/conquistas", rotulo: "Conquistas", icone: Trophy, mobile: false },
 ] as const;
 
 /** Questões volta para o último filtro usado, em vez de recomeçar do zero. */
