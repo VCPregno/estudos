@@ -5,6 +5,7 @@ import { z } from "zod";
 import { hojeEmSaoPaulo, montarFilaTeoria, registrarEstudoNoCiclo } from "@/lib/ciclo";
 import { carregarCicloAtivo } from "@/lib/data/dashboard";
 import { supabaseConfigurado } from "@/lib/env";
+import { notaQuestoesExternas } from "@/lib/questoes/externas";
 import { usuarioAtual } from "@/lib/supabase/server";
 
 const SessaoSchema = z.object({
@@ -111,6 +112,49 @@ export async function concluirTeoria(topicoId: string): Promise<{ ok: boolean; e
   if (!user) return { ok: false, erro: "Sessão expirada." };
   const { error } = await supabase.from("topicos_ementa").update({ teoria_concluida: true }).eq("id", topicoId);
   if (error) return { ok: false, erro: error.message };
+  refresh();
+  return { ok: true };
+}
+
+const QuestoesExternasSchema = z
+  .object({
+    topicoId: z.uuid(),
+    disciplinaId: z.uuid(),
+    feitas: z.number().int().min(1).max(500),
+    certas: z.number().int().min(0).max(500),
+  })
+  .refine((v) => v.certas <= v.feitas, { message: "Acertos maiores que o total." });
+
+/**
+ * Questões resolvidas fora do app: entram no progresso do dia (gráfico de
+ * acertos, questões da semana) e ficam ligadas ao tópico para o aproveitamento.
+ */
+export async function registrarQuestoesExternas(dados: unknown): Promise<{ ok: true } | { ok: false; erro: string }> {
+  const parsed = QuestoesExternasSchema.safeParse(dados);
+  if (!parsed.success) return { ok: false, erro: parsed.error.issues[0]?.message ?? "Números inválidos." };
+  if (!supabaseConfigurado()) return { ok: false, erro: "Precisa do Supabase configurado." };
+  const { supabase, user } = await usuarioAtual();
+  if (!user) return { ok: false, erro: "Sessão expirada. Entre de novo." };
+  const { topicoId, disciplinaId, feitas, certas } = parsed.data;
+
+  const agora = new Date().toISOString();
+  const { error } = await supabase.from("sessoes_estudo").insert({
+    tipo: "questoes",
+    disciplina_id: disciplinaId,
+    topico_id: topicoId,
+    inicio: agora,
+    fim: agora,
+    segundos_liquidos: 0,
+    notas: notaQuestoesExternas(feitas, certas),
+  });
+  if (error) return { ok: false, erro: `Não deu para registrar: ${error.message}` };
+  const { error: e2 } = await supabase.rpc("somar_progresso", {
+    p_user: user.id,
+    p_dia: hojeEmSaoPaulo(),
+    p_questoes: feitas,
+    p_certas: certas,
+  });
+  if (e2) return { ok: false, erro: `Registrado no tópico, mas não no gráfico do dia: ${e2.message}` };
   refresh();
   return { ok: true };
 }

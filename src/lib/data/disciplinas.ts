@@ -33,6 +33,7 @@ export async function carregarDisciplinasComTopicos(): Promise<OpcaoDisciplina[]
   const topicos = tops.data ?? [];
   const porId = new Map(topicos.map((t) => [t.id, t]));
   return (todas ?? [])
+    .filter((d) => !editalId || ordem.has(d.id))
     .sort((a, b) => (ordem.get(a.id) ?? 999) - (ordem.get(b.id) ?? 999) || a.nome.localeCompare(b.nome))
     .map((d, i) => ({
       id: d.id,

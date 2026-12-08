@@ -2,6 +2,7 @@ import "server-only";
 import { type Resumo, resumoDoTopico } from "@/content/resumos";
 import { supabaseConfigurado } from "@/lib/env";
 import { type ArtigoRecortado, acharLei, lerReferencia, recortar } from "@/lib/leis/recorte";
+import { lerQuestoesExternas } from "@/lib/questoes/externas";
 import { usuarioAtual } from "@/lib/supabase/server";
 import { indiceDeCor } from "./painel";
 
@@ -24,6 +25,8 @@ export interface DadosEstudar {
     aviso: string | null;
   } | null;
   questoesNoBanco: number;
+  /** questões feitas fora do app (QConcursos) e registradas neste tópico */
+  questoesExternas: { feitas: number; certas: number };
 }
 
 export async function carregarEstudo(topicoId: string): Promise<DadosEstudar | null> {
@@ -39,13 +42,22 @@ export async function carregarEstudo(topicoId: string): Promise<DadosEstudar | n
   if (!t) return null;
 
   const disc = (Array.isArray(t.disciplinas) ? t.disciplinas[0] : t.disciplinas) as { nome: string; cor: string | null } | null;
-  const [{ data: pai }, { data: leis }, { count }] = await Promise.all([
+  const [{ data: pai }, { data: leis }, { count }, { data: externas }] = await Promise.all([
     t.parent_id
       ? supabase.from("topicos_ementa").select("titulo").eq("id", t.parent_id).maybeSingle()
       : Promise.resolve({ data: null as { titulo: string } | null }),
     supabase.from("leis").select("id, titulo, sigla"),
     supabase.from("questoes").select("id", { count: "exact", head: true }).eq("topico_id", t.id),
+    supabase.from("sessoes_estudo").select("notas").eq("topico_id", t.id).eq("tipo", "questoes").like("notas", "qexterno:%"),
   ]);
+  const questoesExternas = { feitas: 0, certas: 0 };
+  for (const s of externas ?? []) {
+    const q = lerQuestoesExternas(s.notas);
+    if (q) {
+      questoesExternas.feitas += q.feitas;
+      questoesExternas.certas += q.certas;
+    }
+  }
 
   const tituloPai = pai?.titulo ?? null;
   let leiSeca: DadosEstudar["leiSeca"] = null;
@@ -83,5 +95,6 @@ export async function carregarEstudo(topicoId: string): Promise<DadosEstudar | n
     resumo: resumoDoTopico(t.titulo),
     leiSeca,
     questoesNoBanco: count ?? 0,
+    questoesExternas,
   };
 }

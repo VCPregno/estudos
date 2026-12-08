@@ -86,4 +86,55 @@ export const DIREITO_CONSTITUCIONAL_ADMINISTRATIVO: Resumo[] = [
       "Funcionário público definido como quem exerce função (o estatuto diz: pessoa legalmente investida em cargo público).",
     ],
   },
+  {
+    topico: "Estatuto de SP: posse, exercício e demais artigos do edital (Lei 10.261/68, arts. 46, 47, 57, 78, 110, 120, 127 e 176)",
+    ideia:
+      "Artigos soltos, todos de decoreba: o que é posse e exercício, os requisitos da posse, o que conta como efetivo exercício, desconto por falta e atraso, ponto, adicional por tempo de serviço e férias.",
+    blocos: [
+      {
+        titulo: "Posse e exercício (arts. 46, 47 e 57)",
+        itens: [
+          "**Posse**: ato que **investe** o cidadão no cargo.",
+          "Requisitos da posse: **brasileiro**; **18 anos**; em dia com as **obrigações militares**; no gozo dos **direitos políticos**; **boa conduta**; **boa saúde** (inspeção médica oficial para cargo efetivo; atestado de saúde ocupacional para comissão); **aptidão**; condições especiais do cargo.",
+          "Deficiência física **estacionária** não impede, se não atrapalhar o desempenho das funções.",
+          "**Exercício**: ato pelo qual o funcionário **assume as atribuições e responsabilidades** do cargo. Início, interrupção e reinício são registrados no assentamento individual.",
+        ],
+      },
+      {
+        titulo: "Contam como efetivo exercício (art. 78)",
+        itens: [
+          "Férias; **casamento até 8 dias**; falecimento de **cônjuge, filhos, pais e irmãos até 8 dias**; de **avós, netos, sogros, padrasto ou madrasta até 2 dias**.",
+          "Serviços obrigatórios por lei; licença por **acidente** em serviço ou doença profissional; licença à **gestante**; licença-**paternidade**; licença por **adoção**; licença-**prêmio**; licenciamento compulsório.",
+          "Missão ou estudo; trânsito por mudança de sede **até 8 dias**; competições desportivas; doação de órgãos e tecidos.",
+          "Afastamento por processo administrativo, se **declarado inocente** ou punido só com **repreensão ou multa**.",
+        ],
+      },
+      {
+        titulo: "Faltas e ponto (arts. 110 e 120)",
+        itens: [
+          "Perde o **vencimento do dia** quando não comparece.",
+          "Perde **1/3** do vencimento diário quando chega **dentro da hora seguinte** ao início do expediente ou sai **dentro da última hora**.",
+          "Faltas sucessivas: domingos, feriados e dias sem expediente intercalados **entram no desconto**.",
+          "**Ponto**: registro diário de entrada e saída. É **vedado dispensar** o registro, salvo casos previstos em lei; quem dispensar responde.",
+        ],
+      },
+      {
+        titulo: "Adicional e férias (arts. 127 e 176)",
+        itens: [
+          "**Adicional por tempo de serviço** (quinquênio): a cada **5 anos**, contínuos ou não, **5%** sobre o vencimento, que se **incorpora**.",
+          "**Férias**: **30 dias** por ano. Proibido descontar faltas das férias.",
+          "Acumulação proibida, salvo **absoluta necessidade do serviço**, até **2 anos**.",
+          "Férias caem para **20 dias** se, no ano anterior, houve **mais de 10** faltas (justificadas ou não) ou certas licenças.",
+          "Nas férias, o funcionário tem **todas as vantagens** como se estivesse em exercício.",
+        ],
+      },
+    ],
+    pegadinhas: [
+      "Posse definida como o início das atribuições (isso é exercício; posse é a investidura).",
+      "Falecimento de avós com 8 dias (são 2; os 8 dias são para cônjuge, filhos, pais e irmãos).",
+      "Atraso de até 1 hora gera perda do dia inteiro (perde 1/3).",
+      "Adicional de 5% a cada 3 anos (é a cada 5 anos).",
+      "Férias reduzidas a 15 dias (são 20 dias, com mais de 10 faltas).",
+    ],
+  },
 ];

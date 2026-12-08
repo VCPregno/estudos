@@ -81,4 +81,80 @@ export const LINGUA_PORTUGUESA: Resumo[] = [
       "Alternativa com opinião do leitor sobre o tema, sem apoio no texto.",
     ],
   },
+  {
+    topico: "Ponto de vista do autor.",
+    ideia:
+      "A pergunta é sempre: o que o autor defende? Ache a tese (geralmente no primeiro ou no último parágrafo) e separe a voz do autor das vozes que ele cita para concordar ou rebater.",
+    blocos: [
+      {
+        titulo: "Onde está a opinião",
+        itens: [
+          "**Tese**: a ideia que o autor quer provar. Costuma vir na **introdução** e ser retomada na **conclusão**.",
+          "Marcas de opinião: adjetivos avaliativos (\"lamentável\", \"acertada\"), advérbios (\"infelizmente\", \"felizmente\"), verbos de opinião (\"parece\", \"é preciso\") e o **tom** (irônico, crítico, entusiasmado).",
+          "Em **crônica e coluna**, o ponto de vista muitas vezes vem pela **ironia**: o autor diz o contrário do que pensa.",
+        ],
+      },
+      {
+        titulo: "Voz do autor x vozes citadas",
+        itens: [
+          "Citação, discurso indireto ou \"segundo especialistas\" **não é** necessariamente a opinião do autor.",
+          "Concessão: \"**embora**\", \"**é verdade que**\", \"**ainda que**\" apresentam a ideia contrária que o autor reconhece e depois **refuta**. A tese vem depois do \"mas\".",
+          "Conectivos de oposição (**mas, porém, contudo, no entanto**) quase sempre anunciam a posição real do autor.",
+        ],
+      },
+      {
+        titulo: "Como resolver",
+        itens: [
+          "Resuma o texto numa frase: \"o autor defende que...\". Depois procure a alternativa que diz isso.",
+          "Descarte a que pega uma ideia que o autor **cita para rebater**.",
+          "Descarte a que **radicaliza** o ponto de vista (o autor critica um aspecto e a alternativa diz que ele rejeita tudo).",
+        ],
+      },
+    ],
+    pegadinhas: [
+      "Alternativa com a opinião de alguém citado no texto, atribuída ao autor.",
+      "Alternativa com a ideia que vem antes do \"mas\" (a concessão, não a tese).",
+      "Leitura literal de texto irônico.",
+    ],
+  },
+  {
+    topico: "Estruturação do texto: relações entre ideias; recursos de coesão.",
+    ideia:
+      "Coesão é o que liga as partes do texto: palavras que retomam outras (referencial) e conectivos que dão sentido à ligação (sequencial). A Vunesp pergunta o que um pronome retoma e que relação um conectivo estabelece.",
+    blocos: [
+      {
+        titulo: "Coesão referencial (retomar e antecipar)",
+        itens: [
+          "**Pronomes**: \"o\", \"ela\", \"isso\", \"este/aquele\", \"cujo\", \"onde\". Para achar o referente, substitua o pronome pela palavra candidata e veja se a frase mantém o sentido.",
+          "\"**Este**\" retoma o termo **mais próximo**; \"**aquele**\", o **mais distante**. \"Isto\" pode anunciar o que vem.",
+          "**Sinônimos, hiperônimos e expressões** (\"o presidente\" → \"o mandatário\"; \"cão\" → \"o animal\").",
+          "**Elipse**: omissão de termo já dito (\"Chegou cedo e [ele] saiu tarde\").",
+        ],
+      },
+      {
+        titulo: "Coesão sequencial: conectivos e o sentido que dão",
+        itens: [
+          "**Adição**: e, além disso, também, não só... mas também.",
+          "**Oposição**: mas, porém, contudo, todavia, no entanto, entretanto. **Concessão**: embora, ainda que, mesmo que, apesar de.",
+          "**Causa**: porque, já que, visto que, uma vez que. **Consequência**: tanto que, de modo que, de forma que.",
+          "**Conclusão**: logo, portanto, por isso, assim. **Explicação**: pois (antes do verbo), porque, isto é.",
+          "**Condição**: se, caso, desde que. **Finalidade**: para que, a fim de que. **Tempo**: quando, enquanto, assim que. **Comparação**: como, tal qual. **Conformidade**: conforme, segundo, consoante.",
+        ],
+      },
+      {
+        titulo: "Como a Vunesp cobra",
+        itens: [
+          "\"O termo destacado retoma...\": teste a substituição.",
+          "\"Sem alteração de sentido, o conectivo pode ser substituído por...\": identifique a **relação** antes de olhar as opções.",
+          "Cuidado com **pois**: entre vírgulas e depois do verbo é **conclusivo** (\"Estudou; passará, pois\"); antes do verbo é **explicativo**.",
+        ],
+      },
+    ],
+    pegadinhas: [
+      "Trocar \"embora\" (concessão) por \"porque\" (causa) dizendo que mantém o sentido.",
+      "Trocar conectivo de oposição por um de conclusão.",
+      "Apontar como referente a palavra mais próxima quando o sentido exige outra.",
+      "Ignorar a mudança de modo verbal: \"embora\" pede subjuntivo; \"mas\" não.",
+    ],
+  },
 ];

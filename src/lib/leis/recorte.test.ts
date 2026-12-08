@@ -138,6 +138,11 @@ describe("recortar", () => {
     expect(r[1].dispositivos[0].texto).toBe("Toda pessoa é capaz de direitos.");
     expect(rotuloArtigo({ n: 1091, s: "A" })).toBe("Art. 1.091-A");
   });
+  it("tira as notas de alteração das leis paulistas", () => {
+    const t = ["Artigo 47 - São requisitos para a posse:", "I - ser brasileiro;", "VI - gozar de boa saúde; (NR)", "- Inciso VI com redação dada pela Lei Complementar n° 1.123, de 01/07/2010.", "VII - possuir aptidão."].join("\n");
+    const r = recortar(t, null)!;
+    expect(r[0].dispositivos.map((d) => d.texto)).toEqual(["São requisitos para a posse:", "I - ser brasileiro;", "VI - gozar de boa saúde;", "VII - possuir aptidão."]);
+  });
   it("lei inteira grande devolve null", () => {
     const grande = Array.from({ length: 80 }, (_, i) => `Art. ${i + 1}. Texto.`).join("\n");
     expect(recortar(grande, null)).toBeNull();

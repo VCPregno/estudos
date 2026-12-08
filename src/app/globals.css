@@ -160,27 +160,10 @@
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
-    /* 0s, e não 0.01ms: com 0.01ms o mermaid mede os nós errado e o fluxograma sai gigante */
     transition-duration: 0s !important;
   }
 }
 
-/* Imprimir só o desenho (Mapas): o navegador gera o PDF */
-@media print {
-  body:has([data-imprimir]) * {
-    visibility: hidden;
-  }
-  body:has([data-imprimir]) [data-imprimir],
-  body:has([data-imprimir]) [data-imprimir] * {
-    visibility: visible;
-  }
-  body:has([data-imprimir]) [data-imprimir] {
-    position: fixed;
-    inset: 0;
-    height: 100vh !important;
-    border: 0;
-  }
-}
 
 /* Barra lateral oculta pelo botão do cabeçalho (o atributo é posto antes da pintura, ver sidebar-oculta.tsx). */
 html[data-sidebar="oculta"] [data-sidebar-painel] {

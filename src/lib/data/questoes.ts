@@ -236,7 +236,8 @@ export async function carregarQuestoes(filtros: FiltrosQuestoes): Promise<DadosQ
 
   return {
     modo: "real",
-    editais: lista,
+    // editais fora do foco ficam guardados, fora da lista
+    editais: lista.filter((e) => e.id === editalId || e.id === ativo?.edital_id),
     editalId,
     disciplinas,
     topicos: topicosFiltro,
