@@ -22,6 +22,7 @@ import { Input, Label } from "@/components/ui/primitives";
 import { useHidratado } from "@/components/timer/use-encerrar-sessao";
 import type { DadosEstudar } from "@/lib/data/estudar";
 import type { ArtigoRecortado, Dispositivo } from "@/lib/leis/recorte";
+import { assuntoNoQConcursos } from "@/lib/questoes/assuntos-qconcursos";
 import { assuntoParaBusca, disciplinaNosBancos } from "@/lib/questoes/filtro";
 import { cn } from "@/lib/utils";
 import { useSessaoTimer } from "@/stores/sessao-timer";
@@ -154,6 +155,7 @@ export function PaginaEstudar({
   const revisao =
     revisaoPelaLink || (rodandoAqui && timer.contexto?.tipo === "revisao");
   const assunto = assuntoParaBusca(topico.titulo, topico.disciplina);
+  const noBanco = assuntoNoQConcursos(topico.titulo);
 
   function alternarTeoria() {
     const nova = !teoria;
@@ -172,7 +174,7 @@ export function PaginaEstudar({
     void navigator.clipboard?.writeText(assunto).then(
       () =>
         toast.success(
-          "Assunto copiado. Procure o mais parecido no filtro de assuntos.",
+          "Palavra-chave copiada. Use na busca do QConcursos.",
         ),
       () => toast.error("Não deu para copiar."),
     );
@@ -329,22 +331,42 @@ export function PaginaEstudar({
       <div className="grid gap-4 md:grid-cols-2">
         <div className="rounded-lg border bg-card p-4">
           <h3 className="font-semibold">No QConcursos</h3>
-          <dl className="mt-2 grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1.5 text-sm">
+          <dl className="mt-2 grid grid-cols-[auto_1fr] items-start gap-x-3 gap-y-1.5 text-sm">
             <dt className="text-muted-foreground">Disciplina</dt>
             <dd className="font-medium">
-              {disciplinaNosBancos(topico.disciplina)}
+              {noBanco?.disciplina ?? disciplinaNosBancos(topico.disciplina)}
             </dd>
-            <dt className="text-muted-foreground">Assunto</dt>
-            <dd className="flex min-w-0 items-center gap-1">
-              <span className="min-w-0 truncate font-medium">{assunto}</span>
-              <Button
-                size="icon-sm"
-                variant="ghost"
-                onClick={copiarAssunto}
-                aria-label="Copiar assunto"
-              >
-                <Copy />
-              </Button>
+            <dt className="text-muted-foreground">
+              {noBanco
+                ? noBanco.assuntos.length > 1
+                  ? "Assuntos"
+                  : "Assunto"
+                : "Palavra-chave"}
+            </dt>
+            <dd className="min-w-0">
+              {noBanco ? (
+                <ul className="flex flex-col gap-1">
+                  {noBanco.assuntos.map((a) => (
+                    <li key={a} className="font-medium">
+                      {a}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <span className="flex items-center gap-1">
+                  <span className="min-w-0 truncate font-medium">
+                    {assunto}
+                  </span>
+                  <Button
+                    size="icon-sm"
+                    variant="ghost"
+                    onClick={copiarAssunto}
+                    aria-label="Copiar palavra-chave"
+                  >
+                    <Copy />
+                  </Button>
+                </span>
+              )}
             </dd>
             <dt className="text-muted-foreground">Banca</dt>
             <dd className="font-medium">Vunesp</dd>
@@ -352,10 +374,11 @@ export function PaginaEstudar({
             <dd className="font-medium">TJ-SP</dd>
           </dl>
           <p className="mt-2 text-xs text-muted-foreground">
-            O assunto no banco raramente tem esse nome exato: escolha o mais
-            parecido na árvore da disciplina. Veio pouca questão? Tire o órgão e
-            filtre{" "}
-            <strong className="text-foreground">escolaridade médio</strong>.
+            {noBanco
+              ? 'Nomes exatos da árvore de assuntos do QConcursos ("›" é um subassunto dentro do assunto). '
+              : "Este tópico não tem assunto próprio no QConcursos: filtre disciplina, banca e órgão e use a palavra-chave na busca. "}
+            Veio pouca questão? Tire o órgão e filtre{" "}
+            <strong className="text-foreground">escolaridade superior</strong>.
             Pule prova de juiz, delegado, procurador, defensor e cartório:
             cobram além do seu edital.{" "}
             {revisao
