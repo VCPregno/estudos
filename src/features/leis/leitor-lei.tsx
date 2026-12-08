@@ -3,15 +3,13 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ChevronDown, ChevronUp, ExternalLink, GalleryVerticalEnd, GraduationCap, Loader2, MessageSquareText, Search, Trash2, X } from "lucide-react";
+import { ChevronDown, ChevronUp, ExternalLink, GraduationCap, Loader2, MessageSquareText, Search, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 import { apagarLei, apagarMarcacao, editarMarcacao, marcar } from "@/app/actions/leis";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Input, Textarea } from "@/components/ui/primitives";
-import { GerarCards } from "@/features/flashcards/editor-card";
 import { TextoSimples } from "@/features/questoes/texto-questao";
-import type { OpcaoDisciplina } from "@/lib/data/flashcards";
 import type { LeiCompleta } from "@/lib/data/leis";
 import { type Marcacao, type Paragrafo, buscar, paragrafos, trechos } from "@/lib/leis";
 import { cn, formatarData } from "@/lib/utils";
@@ -86,7 +84,7 @@ type Barra =
 /** No toque (iPad), o menu do sistema (Copiar, Pesquisar…) aparece acima da seleção; a nossa barra vai embaixo. */
 const toque = () => typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches;
 
-export function LeitorLei({ lei, disciplinas }: { lei: LeiCompleta; disciplinas: OpcaoDisciplina[] }) {
+export function LeitorLei({ lei }: { lei: LeiCompleta }) {
   const router = useRouter();
   const [marcas, setMarcas] = useState<Marcacao[]>(lei.marcacoesLista);
   const [barra, setBarra] = useState<Barra | null>(null);
@@ -95,7 +93,6 @@ export function LeitorLei({ lei, disciplinas }: { lei: LeiCompleta; disciplinas:
   const [hit, setHit] = useState(0);
   const [nota, setNota] = useState<{ marca: Marcacao; texto: string } | null>(null);
   const [explicacao, setExplicacao] = useState<{ trecho: string; texto: string | null } | null>(null);
-  const [cards, setCards] = useState<string | null>(null);
   const corpo = useRef<HTMLDivElement>(null);
 
   const ps = useMemo(() => paragrafos(lei.texto), [lei.texto]);
@@ -242,12 +239,6 @@ export function LeitorLei({ lei, disciplinas }: { lei: LeiCompleta; disciplinas:
     if (!r.ok) toast.error(r.erro);
   }
 
-  function trechoDaBarra() {
-    if (!barra) return "";
-    const [a, b] = barra.tipo === "marca" ? [barra.marca.inicio, barra.marca.fim] : [barra.inicio, barra.fim];
-    return lei.texto.slice(a, b);
-  }
-
   async function explicar() {
     if (!barra) return;
     const [a, b] = barra.tipo === "marca" ? [barra.marca.inicio, barra.marca.fim] : [barra.inicio, barra.fim];
@@ -350,7 +341,7 @@ export function LeitorLei({ lei, disciplinas }: { lei: LeiCompleta; disciplinas:
         )}
       </div>
 
-      <p className="text-xs text-muted-foreground">Selecione um trecho (no iPad, toque e segure, depois ajuste as alças) para grifar, anotar, pedir explicação ou criar flashcards. Toque num grifo para mudar a cor ou remover.</p>
+      <p className="text-xs text-muted-foreground">Selecione um trecho (no iPad, toque e segure, depois ajuste as alças) para grifar, anotar ou pedir explicação. Toque num grifo para mudar a cor ou remover.</p>
 
       <div
         ref={corpo}
@@ -399,18 +390,6 @@ export function LeitorLei({ lei, disciplinas }: { lei: LeiCompleta; disciplinas:
           <Button size="icon-sm" variant="ghost" aria-label="Explicar com o Campos" title="Explicar com o Campos" onClick={explicar}>
             <GraduationCap />
           </Button>
-          <Button
-            size="icon-sm"
-            variant="ghost"
-            aria-label="Criar flashcards"
-            title="Criar flashcards"
-            onClick={() => {
-              setCards(trechoDaBarra());
-              setBarra(null);
-            }}
-          >
-            <GalleryVerticalEnd />
-          </Button>
           {barra.tipo === "marca" && (
             <Button size="icon-sm" variant="ghost" aria-label="Remover grifo" title="Remover grifo" className="text-destructive" onClick={() => remover(barra.marca)}>
               <Trash2 />
@@ -456,18 +435,6 @@ export function LeitorLei({ lei, disciplinas }: { lei: LeiCompleta; disciplinas:
         </Dialog>
       )}
 
-      {cards !== null && (
-        <GerarCards
-          aberto
-          onAberto={(v) => !v && setCards(null)}
-          disciplinas={disciplinas}
-          demo={false}
-          textoInicial={cards}
-          quantidadeInicial={4}
-          contexto={`Trecho de ${lei.sigla ?? lei.titulo}.`}
-          classificacao={{ disciplinaId: lei.disciplinaId, topicoId: null }}
-        />
-      )}
     </div>
   );
 }

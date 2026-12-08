@@ -66,7 +66,6 @@ export function useEncerrarSessao() {
               }
             : undefined,
       });
-      for (const c of r.conquistas) toast(`Conquista: ${c.titulo}`, { description: c.descricao });
     });
   }
 

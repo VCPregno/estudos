@@ -5,7 +5,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: { default: "Meu Dia", template: "%s | Estudos" },
-  description: "Plataforma pessoal de estudos para concursos — ciclo dinâmico, questões, flashcards e leis secas.",
+  description: "Plataforma pessoal de estudos para concursos — ciclo dinâmico, resumos, leis secas e questões.",
   applicationName: "Estudos",
   appleWebApp: { capable: true, title: "Estudos", statusBarStyle: "black-translucent" },
 };

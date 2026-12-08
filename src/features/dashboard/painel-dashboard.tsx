@@ -76,11 +76,14 @@ function Edital({ edital, hoje }: { edital: NonNullable<DashboardData["edital"]>
 
 function Numeros({ data }: { data: DashboardData }) {
   const acerto = data.semana.questoes ? Math.round((100 * data.semana.certas) / data.semana.questoes) : null;
-  const linhas = [
+  const linhas: { rotulo: string; valor: string; extra?: string; href?: string }[] = [
     { rotulo: "Estudado na semana", valor: formatarDuracao(data.semana.segundos) },
     { rotulo: "Questões na semana", valor: String(data.semana.questoes), extra: acerto !== null ? `${acerto}% de acerto` : undefined },
-    { rotulo: "Flashcards para revisar", valor: String(data.flashcardsDevidos), href: "/flashcards" },
-    { rotulo: "Recorde de ofensiva", valor: `${data.ofensiva.recorde} dias`, href: "/conquistas" },
+    {
+      rotulo: "Revisões atrasadas",
+      valor: String(data.revisoesAtrasadas),
+      extra: data.revisoesAtrasadas ? "entram no topo da sessão de hoje" : "em dia",
+    },
   ];
   return (
     <section aria-labelledby="numeros" className="rounded-lg border bg-card p-5">
