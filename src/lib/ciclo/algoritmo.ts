@@ -172,6 +172,30 @@ function ordenarRevisoes(fila: RevisaoNaFila[]) {
   fila.sort((a, b) => (a.dataAlvo === b.dataAlvo ? a.numero - b.numero : a.dataAlvo < b.dataAlvo ? -1 : 1));
 }
 
+/**
+ * Revisões vencidas do mesmo tópico viram uma só: a de número mais alto, na
+ * data da mais antiga. Quem ficou semanas sem estudar não precisa revisar o
+ * mesmo assunto duas vezes no mesmo dia (ao salvar, as outras são dadas como feitas).
+ */
+export function consolidarRevisoesVencidas(revisoes: readonly RevisaoPendente[], hoje: DataISO): RevisaoPendente[] {
+  const vencidas = new Map<string, RevisaoPendente>();
+  const out: RevisaoPendente[] = [];
+  for (const r of revisoes) {
+    if (r.dataAlvo >= hoje) {
+      out.push(r);
+      continue;
+    }
+    const atual = vencidas.get(r.topicoId);
+    if (!atual) vencidas.set(r.topicoId, r);
+    else
+      vencidas.set(r.topicoId, {
+        ...(r.numero > atual.numero ? r : atual),
+        dataAlvo: r.dataAlvo < atual.dataAlvo ? r.dataAlvo : atual.dataAlvo,
+      });
+  }
+  return [...vencidas.values(), ...out];
+}
+
 export function projetarAgenda(entrada: EntradaProjecao): Projecao {
   const { config, hoje } = entrada;
   const ritmo = entrada.ritmo ?? 1;
@@ -187,7 +211,7 @@ export function projetarAgenda(entrada: EntradaProjecao): Projecao {
   const minutosTeoriaRestantes = fila.reduce((s, p) => s + p.minutos, 0);
 
   const revisoes: RevisaoNaFila[] = rev.habilitadas
-    ? entrada.revisoesPendentes.map((r) => ({
+    ? consolidarRevisoesVencidas(entrada.revisoesPendentes, hoje).map((r) => ({
         revisaoId: r.id,
         topicoId: r.topicoId,
         disciplinaId: r.disciplinaId,

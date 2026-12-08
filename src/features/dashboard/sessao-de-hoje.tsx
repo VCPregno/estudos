@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { BookOpen, Pause, Play, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAgora, useHidratado } from "@/components/timer/use-encerrar-sessao";
@@ -95,6 +96,7 @@ export function SessaoDeHoje({ data }: { data: DashboardData }) {
   const hidratado = useHidratado();
   const timer = useSessaoTimer();
   const agora = useAgora(timer.status !== "parado");
+  const router = useRouter();
 
   if (!data.ciclo || !data.sessaoHoje) {
     return (
@@ -123,6 +125,8 @@ export function SessaoDeHoje({ data }: { data: DashboardData }) {
 
   function iniciar(item?: ItemPainel) {
     timer.iniciar(item ? contextoDoItem(item) : undefined);
+    // a sessão começa e já abre o material do tópico (resumo, lei seca e questões)
+    if (item?.topicoId) router.push(`/estudar/${item.topicoId}`);
   }
 
   let centro: React.ReactNode;
@@ -205,7 +209,9 @@ export function SessaoDeHoje({ data }: { data: DashboardData }) {
                   >
                     <span aria-hidden className="h-9 w-1 shrink-0 rounded-full" style={{ background: `var(--disc-${item.cor})` }} />
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-medium">{item.topico}</p>
+                      <Link href={`/estudar/${item.topicoId}`} className="block truncate text-sm font-medium hover:underline">
+                        {item.topico}
+                      </Link>
                       <p className="flex items-center gap-1.5 truncate text-xs text-muted-foreground">
                         {item.tipo === "revisao" ? <RotateCcw className="size-3 shrink-0" /> : <BookOpen className="size-3 shrink-0" />}
                         <span className="truncate">
