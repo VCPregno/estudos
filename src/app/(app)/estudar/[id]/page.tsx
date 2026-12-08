@@ -8,7 +8,10 @@ import { carregarEstudo } from "@/lib/data/estudar";
 
 export const metadata: Metadata = { title: "Estudar" };
 
-export default function EstudarPage({ params }: PageProps<"/estudar/[id]">) {
+export default function EstudarPage({
+  params,
+  searchParams,
+}: PageProps<"/estudar/[id]">) {
   return (
     <Suspense
       fallback={
@@ -19,15 +22,21 @@ export default function EstudarPage({ params }: PageProps<"/estudar/[id]">) {
         </div>
       }
     >
-      <Conteudo params={params} />
+      <Conteudo params={params} searchParams={searchParams} />
     </Suspense>
   );
 }
 
-async function Conteudo({ params }: { params: PageProps<"/estudar/[id]">["params"] }) {
+async function Conteudo({
+  params,
+  searchParams,
+}: {
+  params: PageProps<"/estudar/[id]">["params"];
+  searchParams: PageProps<"/estudar/[id]">["searchParams"];
+}) {
   await connection();
-  const { id } = await params;
+  const [{ id }, sp] = await Promise.all([params, searchParams]);
   const dados = await carregarEstudo(id);
   if (!dados) notFound();
-  return <PaginaEstudar dados={dados} />;
+  return <PaginaEstudar dados={dados} revisao={sp.revisao === "1"} />;
 }

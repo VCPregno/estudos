@@ -6,8 +6,22 @@ import { BookOpen, Pause, Play, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAgora, useHidratado } from "@/components/timer/use-encerrar-sessao";
 import type { DashboardData, FatiaCiclo, ItemPainel } from "@/lib/data/painel";
-import { cn, formatarData, formatarDuracao, formatarRelogio } from "@/lib/utils";
-import { type ContextoSessao, tempoLiquidoMs, useSessaoTimer } from "@/stores/sessao-timer";
+import {
+  cn,
+  formatarData,
+  formatarDuracao,
+  formatarRelogio,
+} from "@/lib/utils";
+import {
+  type ContextoSessao,
+  tempoLiquidoMs,
+  useSessaoTimer,
+} from "@/stores/sessao-timer";
+
+/** Página do tópico; a revisão abre no modo revisão (questões primeiro). */
+function hrefEstudo(item: ItemPainel) {
+  return `/estudar/${item.topicoId}${item.tipo === "revisao" ? "?revisao=1" : ""}`;
+}
 
 function contextoDoItem(item: ItemPainel): ContextoSessao {
   return {
@@ -50,14 +64,25 @@ function arco(de: number, ate: number) {
   return `M ${a.x.toFixed(2)} ${a.y.toFixed(2)} A ${R} ${R} 0 ${ate - de > 180 ? 1 : 0} 1 ${b.x.toFixed(2)} ${b.y.toFixed(2)}`;
 }
 
-function AnelCiclo({ fatias, children }: { fatias: FatiaCiclo[]; children: React.ReactNode }) {
+function AnelCiclo({
+  fatias,
+  children,
+}: {
+  fatias: FatiaCiclo[];
+  children: React.ReactNode;
+}) {
   const n = fatias.length;
   const fatia = 360 / n;
   const folga = n > 1 ? Math.min(4, fatia * 0.2) : 0;
 
   return (
     <div className="relative mx-auto size-[248px] shrink-0">
-      <svg viewBox={`0 0 ${TAM} ${TAM}`} className="size-full" role="img" aria-label="Volta atual do ciclo de estudos">
+      <svg
+        viewBox={`0 0 ${TAM} ${TAM}`}
+        className="size-full"
+        role="img"
+        aria-label="Volta atual do ciclo de estudos"
+      >
         {fatias.map((f, i) => {
           const de = i * fatia + folga / 2;
           const ate = (i + 1) * fatia - folga / 2;
@@ -74,10 +99,20 @@ function AnelCiclo({ fatias, children }: { fatias: FatiaCiclo[]; children: React
                 opacity={f.progresso === 1 ? 1 : f.atual ? 0.35 : 0.3}
               />
               {f.atual && f.progresso > 0 && (
-                <path d={arco(de, de + (ate - de) * f.progresso)} fill="none" stroke={cor} strokeWidth={18} />
+                <path
+                  d={arco(de, de + (ate - de) * f.progresso)}
+                  fill="none"
+                  stroke={cor}
+                  strokeWidth={18}
+                />
               )}
               {f.atual && (
-                <circle cx={polar(de + (ate - de) / 2, R + 20).x} cy={polar(de + (ate - de) / 2, R + 20).y} r={3.5} className="fill-foreground" />
+                <circle
+                  cx={polar(de + (ate - de) / 2, R + 20).x}
+                  cy={polar(de + (ate - de) / 2, R + 20).y}
+                  r={3.5}
+                  className="fill-foreground"
+                />
               )}
             </g>
           );
@@ -108,7 +143,11 @@ export function SessaoDeHoje({ data }: { data: DashboardData }) {
             : "Ainda não há um ciclo de estudos ativo. Importe o PDF de um edital: a ementa vira a sua fila de tópicos e o cronograma passa a montar o seu dia."}
         </p>
         <Button asChild variant="highlight" className="mt-5">
-          {data.temEdital ? <Link href="/cronograma">Montar cronograma</Link> : <Link href="/editais/importar">Importar edital</Link>}
+          {data.temEdital ? (
+            <Link href="/cronograma">Montar cronograma</Link>
+          ) : (
+            <Link href="/editais/importar">Importar edital</Link>
+          )}
         </Button>
       </section>
     );
@@ -121,21 +160,26 @@ export function SessaoDeHoje({ data }: { data: DashboardData }) {
   const posicaoNaVolta = data.ciclo.fatias.findIndex((f) => f.atual) + 1;
 
   const rodando = hidratado && timer.status !== "parado";
-  const proximoEmAndamento = rodando && proximo && mesmoItem(timer.contexto, proximo);
+  const proximoEmAndamento =
+    rodando && proximo && mesmoItem(timer.contexto, proximo);
 
   function iniciar(item?: ItemPainel) {
     timer.iniciar(item ? contextoDoItem(item) : undefined);
     // a sessão começa e já abre o material do tópico (resumo, lei seca e questões)
-    if (item?.topicoId) router.push(`/estudar/${item.topicoId}`);
+    if (item?.topicoId) router.push(hrefEstudo(item));
   }
 
   let centro: React.ReactNode;
   if (rodando) {
     centro = (
       <div className="flex flex-col items-center gap-2 text-center">
-        <span className="tabular text-3xl font-semibold tracking-tight">{formatarRelogio(tempoLiquidoMs(timer, agora) / 1000)}</span>
+        <span className="tabular text-3xl font-semibold tracking-tight">
+          {formatarRelogio(tempoLiquidoMs(timer, agora) / 1000)}
+        </span>
         <span className="max-w-36 truncate text-xs text-muted-foreground">
-          {proximoEmAndamento ? proximo.disciplina : (timer.contexto?.rotulo ?? "Sessão livre")}
+          {proximoEmAndamento
+            ? proximo.disciplina
+            : (timer.contexto?.rotulo ?? "Sessão livre")}
         </span>
         <Button
           size="sm"
@@ -143,7 +187,11 @@ export function SessaoDeHoje({ data }: { data: DashboardData }) {
           className="rounded-full"
           onClick={timer.status === "rodando" ? timer.pausar : timer.retomar}
         >
-          {timer.status === "rodando" ? <Pause className="fill-current" /> : <Play className="fill-current" />}
+          {timer.status === "rodando" ? (
+            <Pause className="fill-current" />
+          ) : (
+            <Play className="fill-current" />
+          )}
           {timer.status === "rodando" ? "Pausar" : "Retomar"}
         </Button>
       </div>
@@ -157,13 +205,18 @@ export function SessaoDeHoje({ data }: { data: DashboardData }) {
       >
         <Play className="size-7 fill-current" />
         <span className="text-lg font-bold tracking-wide">INICIAR</span>
-        <span className="text-[11px] font-medium opacity-75">{proximo ? formatarDuracao(proximo.minutos * 60) : "sessão livre"}</span>
+        <span className="text-[11px] font-medium opacity-75">
+          {proximo ? formatarDuracao(proximo.minutos * 60) : "sessão livre"}
+        </span>
       </button>
     );
   }
 
   return (
-    <section aria-labelledby="sessao-hoje" className="rounded-xl border bg-card p-5 md:p-7">
+    <section
+      aria-labelledby="sessao-hoje"
+      className="rounded-xl border bg-card p-5 md:p-7"
+    >
       <div className="flex flex-col gap-7 lg:flex-row lg:items-center lg:gap-10">
         <div className="flex flex-col items-center gap-3">
           <AnelCiclo fatias={data.ciclo.fatias}>{centro}</AnelCiclo>
@@ -176,10 +229,17 @@ export function SessaoDeHoje({ data }: { data: DashboardData }) {
 
         <div className="min-w-0 flex-1">
           <div className="flex items-baseline justify-between gap-3">
-            <h2 id="sessao-hoje" className="text-lg font-semibold tracking-tight">
+            <h2
+              id="sessao-hoje"
+              className="text-lg font-semibold tracking-tight"
+            >
               Sessão de hoje
             </h2>
-            {totalMin > 0 && <span className="tabular text-sm text-muted-foreground">{formatarDuracao(totalMin * 60)} restantes</span>}
+            {totalMin > 0 && (
+              <span className="tabular text-sm text-muted-foreground">
+                {formatarDuracao(totalMin * 60)} restantes
+              </span>
+            )}
           </div>
 
           {itens.length === 0 ? (
@@ -207,21 +267,40 @@ export function SessaoDeHoje({ data }: { data: DashboardData }) {
                       emAndamento && "ring-1 ring-highlight/60",
                     )}
                   >
-                    <span aria-hidden className="h-9 w-1 shrink-0 rounded-full" style={{ background: `var(--disc-${item.cor})` }} />
+                    <span
+                      aria-hidden
+                      className="h-9 w-1 shrink-0 rounded-full"
+                      style={{ background: `var(--disc-${item.cor})` }}
+                    />
                     <div className="min-w-0 flex-1">
-                      <Link href={`/estudar/${item.topicoId}`} className="block truncate text-sm font-medium hover:underline">
+                      <Link
+                        href={hrefEstudo(item)}
+                        className="block truncate text-sm font-medium hover:underline"
+                      >
                         {item.topico}
                       </Link>
                       <p className="flex items-center gap-1.5 truncate text-xs text-muted-foreground">
-                        {item.tipo === "revisao" ? <RotateCcw className="size-3 shrink-0" /> : <BookOpen className="size-3 shrink-0" />}
+                        {item.tipo === "revisao" ? (
+                          <RotateCcw className="size-3 shrink-0" />
+                        ) : (
+                          <BookOpen className="size-3 shrink-0" />
+                        )}
                         <span className="truncate">
                           {item.disciplina}
-                          {item.tipo === "revisao" ? `, ${item.numeroRevisao}ª revisão` : item.continuacao ? ", continuação" : ""}
-                          {item.atrasadaDesde ? `, era para ${formatarData.curta(item.atrasadaDesde)}` : ""}
+                          {item.tipo === "revisao"
+                            ? `, ${item.numeroRevisao}ª revisão`
+                            : item.continuacao
+                              ? ", continuação"
+                              : ""}
+                          {item.atrasadaDesde
+                            ? `, era para ${formatarData.curta(item.atrasadaDesde)}`
+                            : ""}
                         </span>
                       </p>
                     </div>
-                    <span className="tabular text-sm text-muted-foreground">{item.minutos} min</span>
+                    <span className="tabular text-sm text-muted-foreground">
+                      {item.minutos} min
+                    </span>
                     <Button
                       size="icon-sm"
                       variant="ghost"
