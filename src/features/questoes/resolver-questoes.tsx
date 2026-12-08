@@ -3,12 +3,10 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { ArrowLeft, ArrowRight, Check, FileUp, GalleryVerticalEnd, GraduationCap, ImageOff, Loader2, Scissors, Timer, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, FileUp, GraduationCap, ImageOff, Loader2, Scissors, Timer, X } from "lucide-react";
 import { toast } from "sonner";
 import { editarQuestao, responderQuestao } from "@/app/actions/questoes";
 import { Button } from "@/components/ui/button";
-import { GerarCards } from "@/features/flashcards/editor-card";
-import type { OpcaoDisciplina } from "@/lib/data/flashcards";
 import type { DadosQuestoes, QuestaoTela, Situacao } from "@/lib/data/questoes";
 import { cn } from "@/lib/utils";
 import { type Rascunho, type Resposta, guardarEstado, guardarUrlQuestoes, lerEstado, lerEstadoGuardado } from "./estado-sessao";
@@ -24,7 +22,7 @@ const RASCUNHO_VAZIO: Rascunho = { marcada: null, riscadas: [] };
 
 // =============================================================================
 
-export function ResolverQuestoes({ dados, opcoesCard, chave }: { dados: DadosQuestoes; opcoesCard: OpcaoDisciplina[]; chave: string }) {
+export function ResolverQuestoes({ dados, chave }: { dados: DadosQuestoes; chave: string }) {
   // Volta de outra página do menu: retoma de onde parou (a lista também, senão as já respondidas sumiriam).
   const [inicial] = useState(() => lerEstado(chave));
   const [questoes, setQuestoes] = useState(inicial?.questoes ?? dados.questoes);
@@ -155,7 +153,6 @@ export function ResolverQuestoes({ dados, opcoesCard, chave }: { dados: DadosQue
                 rascunho={rascunhos[atual.id] ?? RASCUNHO_VAZIO}
                 onRascunho={(r) => setRascunhos((x) => ({ ...x, [atual.id]: r }))}
                 demo={dados.modo === "demo"}
-                opcoesCard={opcoesCard}
                 onResponder={(r) => registrar(atual, r)}
                 onAtualizar={(m) => atualizarQuestao(atual.id, m)}
                 onProxima={() => irPara(indice + 1)}
@@ -311,7 +308,6 @@ function CartaoQuestao({
   rascunho,
   onRascunho,
   demo,
-  opcoesCard,
   onResponder,
   onAtualizar,
   onProxima,
@@ -322,7 +318,6 @@ function CartaoQuestao({
   rascunho: Rascunho;
   onRascunho: (r: Rascunho) => void;
   demo: boolean;
-  opcoesCard: OpcaoDisciplina[];
   onResponder: (r: Resposta) => void;
   onAtualizar: (m: Partial<QuestaoTela>) => void;
   onProxima: () => void;
@@ -364,7 +359,6 @@ function CartaoQuestao({
       return;
     }
     onResponder({ marcada, acertou: r.acertou, gabarito: r.gabarito });
-    for (const c of r.conquistas) toast.success(`Conquista desbloqueada: ${c.titulo}`, { description: c.descricao });
   }, [marcada, respondida, enviando, q, demo, onResponder]);
 
   // Atalhos: A–E marcam, Enter responde/avança.
@@ -497,7 +491,6 @@ function CartaoQuestao({
           q={q}
           resposta={resposta}
           demo={demo}
-          opcoesCard={opcoesCard}
           onAtualizar={onAtualizar}
           onProxima={onProxima}
           temProxima={temProxima}
@@ -515,7 +508,6 @@ function Resultado({
   q,
   resposta,
   demo,
-  opcoesCard,
   onAtualizar,
   onProxima,
   temProxima,
@@ -523,7 +515,6 @@ function Resultado({
   q: QuestaoTela;
   resposta: Resposta;
   demo: boolean;
-  opcoesCard: OpcaoDisciplina[];
   onAtualizar: (m: Partial<QuestaoTela>) => void;
   onProxima: () => void;
   temProxima: boolean;
@@ -531,7 +522,6 @@ function Resultado({
   const [explicacao, setExplicacao] = useState<string | null>(null);
   const [carregando, setCarregando] = useState(false);
   const [corrigindo, setCorrigindo] = useState(false);
-  const [criandoCard, setCriandoCard] = useState(false);
 
   async function perguntarAoCampos() {
     setCarregando(true);
@@ -639,10 +629,6 @@ function Resultado({
             {resposta.acertou ? "Explicar com o Campos" : "Por que errei?"}
           </Button>
         )}
-        <Button variant="outline" onClick={() => setCriandoCard(true)}>
-          <GalleryVerticalEnd />
-          Criar card
-        </Button>
         {temProxima && (
           <Button variant={mostrar || resposta.acertou ? "highlight" : "outline"} onClick={onProxima}>
             Próxima questão
@@ -650,32 +636,6 @@ function Resultado({
           </Button>
         )}
       </div>
-      {criandoCard && (
-        <GerarCards
-          aberto
-          onAberto={setCriandoCard}
-          disciplinas={opcoesCard}
-          demo={demo}
-          questaoId={demo ? undefined : q.id}
-          daQuestao
-          quantidadeInicial={2}
-          classificacao={{ disciplinaId: q.disciplinaId, topicoId: q.topicoId }}
-          contexto={
-            resposta.acertou
-              ? "Questão de concurso que o estudante acertou; o card deve fixar o conceito principal cobrado."
-              : `Questão de concurso que o estudante errou (marcou ${resposta.marcada}, gabarito ${q.gabarito}); o card deve fixar o ponto que causou o erro.`
-          }
-          textoInicial={[
-            q.textoApoio ? `Texto de apoio (resumo): ${q.textoApoio.slice(0, 3000)}` : "",
-            `Enunciado: ${q.enunciado}`,
-            `Alternativas:\n${q.alternativas.map((a) => `${a.letra}) ${a.texto}`).join("\n")}`,
-            `Gabarito: ${q.gabarito}. Marcada: ${resposta.marcada}.`,
-            (explicacao ?? q.explicacao) ? `Explicação do tutor: ${explicacao ?? q.explicacao}` : "",
-          ]
-            .filter(Boolean)
-            .join("\n\n")}
-        />
-      )}
     </div>
   );
 }

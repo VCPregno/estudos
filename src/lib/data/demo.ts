@@ -133,7 +133,7 @@ export function entradaDemo(hoje: DataISO): EntradaPainel {
     { id: "rev-6", topicoId: "port-2", disciplinaId: "port", numero: 3, dataAlvo: somarDias(hoje, 5) },
   ];
 
-  // 21 dias de histórico; ofensiva contínua nos últimos 12
+  // 21 dias de histórico, com estudo contínuo nos últimos 12
   const progresso: ProgressoDia[] = [];
   for (let i = 20; i >= 0; i--) {
     const dia = somarDias(hoje, -i);
@@ -153,10 +153,9 @@ export function entradaDemo(hoje: DataISO): EntradaPainel {
   return {
     modo: "demo",
     hoje,
-    ofensiva: { atual: 13, recorde: 21, ativoHoje: true },
     metaDiariaMin: 120,
     progresso,
-    flashcardsDevidos: 37,
+    revisoesAtrasadas: 2,
     ciclo: {
       cronogramaId: "demo",
       config: {

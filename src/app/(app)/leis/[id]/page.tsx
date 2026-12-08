@@ -26,7 +26,7 @@ export default function LeiPage({ params }: PageProps<"/leis/[id]">) {
 async function Conteudo({ params }: { params: PageProps<"/leis/[id]">["params"] }) {
   await connection();
   const { id } = await params;
-  const { lei, disciplinas } = await carregarLei(id);
+  const { lei } = await carregarLei(id);
   if (!lei) notFound();
-  return <LeitorLei lei={lei} disciplinas={disciplinas} />;
+  return <LeitorLei lei={lei} />;
 }

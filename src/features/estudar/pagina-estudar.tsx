@@ -5,7 +5,9 @@ import Link from "next/link";
 import { ArrowLeft, BookOpenText, Check, Copy, ExternalLink, ListChecks, Play, Scale, TriangleAlert } from "lucide-react";
 import { toast } from "sonner";
 import { marcarTeoria } from "@/app/actions/ementa";
+import { registrarQuestoesExternas } from "@/app/actions/sessoes";
 import { Button } from "@/components/ui/button";
+import { Input, Label } from "@/components/ui/primitives";
 import { useHidratado } from "@/components/timer/use-encerrar-sessao";
 import type { DadosEstudar } from "@/lib/data/estudar";
 import type { ArtigoRecortado, Dispositivo } from "@/lib/leis/recorte";
@@ -82,6 +84,28 @@ export function PaginaEstudar({ dados }: { dados: DadosEstudar }) {
   const timer = useSessaoTimer();
   const [teoria, setTeoria] = useState(topico.teoria);
   const [salvando, iniciarTransicao] = useTransition();
+  const [feitas, setFeitas] = useState("");
+  const [certas, setCertas] = useState("");
+  const [externas, setExternas] = useState(dados.questoesExternas);
+  const [registrando, iniciarRegistro] = useTransition();
+
+  function registrar() {
+    const f = Number(feitas);
+    const c = Number(certas || 0);
+    if (!Number.isInteger(f) || f < 1) return toast.error("Quantas questões você fez?");
+    if (!Number.isInteger(c) || c < 0 || c > f) return toast.error("Os acertos têm de estar entre 0 e o total.");
+    iniciarRegistro(async () => {
+      const r = await registrarQuestoesExternas({ topicoId: topico.id, disciplinaId: topico.disciplinaId, feitas: f, certas: c });
+      if (!r.ok) {
+        toast.error(r.erro);
+        return;
+      }
+      setExternas((e) => ({ feitas: e.feitas + f, certas: e.certas + c }));
+      setFeitas("");
+      setCertas("");
+      toast.success(`${f} questões registradas, ${Math.round((100 * c) / f)}% de acerto.`);
+    });
+  }
 
   const rodandoAqui = hidratado && timer.status !== "parado" && timer.contexto?.topicoId === topico.id;
   const rodandoOutro = hidratado && timer.status !== "parado" && !rodandoAqui;
@@ -293,6 +317,37 @@ export function PaginaEstudar({ dados }: { dados: DadosEstudar }) {
                 <ExternalLink />
               </a>
             </Button>
+            <div className="mt-4 border-t pt-4">
+              <p className="text-sm font-medium">Terminou? Registre aqui</p>
+              <p className="text-xs text-muted-foreground">
+                {externas.feitas > 0
+                  ? `Até agora: ${externas.feitas} questões deste tópico, ${Math.round((100 * externas.certas) / externas.feitas)}% de acerto.`
+                  : "Entra no gráfico de acertos do Meu Dia e no aproveitamento deste tópico."}
+              </p>
+              <form
+                className="mt-2 flex flex-wrap items-end gap-2"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  registrar();
+                }}
+              >
+                <div className="flex flex-col gap-1">
+                  <Label htmlFor="q-feitas" className="text-xs">
+                    Fiz
+                  </Label>
+                  <Input id="q-feitas" type="number" inputMode="numeric" min={1} max={500} value={feitas} onChange={(e) => setFeitas(e.target.value)} className="w-20" />
+                </div>
+                <div className="flex flex-col gap-1">
+                  <Label htmlFor="q-certas" className="text-xs">
+                    Acertei
+                  </Label>
+                  <Input id="q-certas" type="number" inputMode="numeric" min={0} max={500} value={certas} onChange={(e) => setCertas(e.target.value)} className="w-20" />
+                </div>
+                <Button type="submit" size="sm" variant="highlight" disabled={registrando || !feitas}>
+                  Registrar
+                </Button>
+              </form>
+            </div>
           </div>
           <div className="rounded-lg border bg-card p-4">
             <h3 className="font-semibold">No seu banco</h3>

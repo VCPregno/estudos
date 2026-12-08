@@ -117,4 +117,120 @@ export const PROCESSO_PENAL: Resumo[] = [
       "Juiz cível é obrigado a suspender a ação civil (é faculdade).",
     ],
   },
+  {
+    topico: "Competência pelo lugar da infração e pelo domicílio do réu (CPP, arts. 69 a 74)",
+    ideia:
+      "No processo penal a regra é o lugar da consumação (teoria do resultado), ao contrário do CP, que usa a ubiquidade para o lugar do crime. Domicílio do réu é critério subsidiário, salvo na ação exclusivamente privada, em que o querelante pode escolher.",
+    blocos: [
+      {
+        titulo: "O que determina a competência (art. 69)",
+        itens: [
+          "Lugar da infração · domicílio ou residência do réu · natureza da infração · distribuição · conexão ou continência · prevenção · prerrogativa de função.",
+        ],
+      },
+      {
+        titulo: "Lugar da infração (arts. 70 e 71)",
+        itens: [
+          "Regra: lugar onde **se consumar** a infração; na **tentativa**, onde foi praticado o **último ato de execução**.",
+          "Execução iniciada no Brasil e consumada fora: lugar do **último ato de execução no Brasil**.",
+          "Último ato de execução fora do Brasil: juiz do lugar onde o crime produziu ou **devia produzir** o resultado.",
+          "Divisa incerta entre jurisdições: **prevenção**.",
+          "**Estelionato** (CP, art. 171) por depósito, cheque sem fundos ou com pagamento frustrado, ou transferência de valores: **domicílio da vítima**; várias vítimas, prevenção.",
+          "**Art. 71** Crime **continuado ou permanente** em mais de uma jurisdição: **prevenção**.",
+        ],
+      },
+      {
+        titulo: "Domicílio do réu (arts. 72 e 73)",
+        itens: [
+          "Lugar da infração **desconhecido**: domicílio ou residência do réu.",
+          "Réu com mais de uma residência: prevenção. Sem residência certa ou paradeiro ignorado: o juiz que **primeiro tomar conhecimento** do fato.",
+          "**Ação exclusivamente privada**: o querelante pode preferir o domicílio ou a residência do réu, **mesmo conhecendo o lugar da infração**.",
+        ],
+      },
+      {
+        titulo: "Natureza da infração (art. 74)",
+        itens: [
+          "Regulada pelas leis de organização judiciária, salvo a competência do **Tribunal do Júri**.",
+          "Júri: crimes **dolosos contra a vida**, consumados ou tentados: homicídio, induzimento/instigação ao suicídio ou automutilação, infanticídio e aborto.",
+          "Desclassificação para crime de outro juiz: o processo vai a ele, **salvo** se o primeiro for de jurisdição **mais graduada** (aí a competência se prorroga).",
+        ],
+      },
+    ],
+    pegadinhas: [
+      "Competência pelo lugar da ação ou omissão (no CPP é o da consumação; a ubiquidade é do CP).",
+      "Tentativa pelo lugar onde o resultado deveria ocorrer (é o do último ato de execução).",
+      "Crime continuado ou permanente resolvido pelo domicílio do réu (é prevenção).",
+      "Querelante na ação privada subsidiária pode escolher o domicílio do réu (só na exclusivamente privada).",
+    ],
+  },
+  {
+    topico: "Impedimento e suspeição de serventuários e funcionários da justiça (CPP, arts. 112 e 274)",
+    ideia:
+      "Dois artigos curtos e muito cobrados para o cargo: os servidores da justiça também estão sujeitos a impedimento e suspeição, como o juiz.",
+    blocos: [
+      {
+        titulo: "Art. 112",
+        itens: [
+          "O **juiz**, o **MP**, os **serventuários ou funcionários de justiça** e os **peritos ou intérpretes** devem **se abster** de servir quando houver incompatibilidade ou impedimento legal, **declarando nos autos**.",
+          "Se não se abstiverem, **as partes podem arguir**, seguindo o procedimento da **exceção de suspeição**.",
+        ],
+      },
+      {
+        titulo: "Art. 274",
+        itens: [
+          "As regras de **suspeição dos juízes** se estendem aos **serventuários e funcionários da justiça**, **no que lhes for aplicável**.",
+          "Na prática: as hipóteses dos arts. 252 a 254 do CPP (parentesco, amizade íntima, inimizade capital, interesse na causa) valem para o oficial de justiça, adaptadas ao cargo.",
+        ],
+      },
+    ],
+    pegadinhas: [
+      "Dizer que impedimento de serventuário só pode ser declarado pelo juiz (o próprio servidor deve declarar e se abster).",
+      "Dizer que as regras de suspeição do juiz não alcançam funcionários da justiça.",
+    ],
+  },
+  {
+    topico: "Medidas assecuratórias: sequestro de bens (CPP, arts. 125 a 131)",
+    ideia:
+      "Sequestro recai sobre bens adquiridos com o proveito do crime, mesmo já transferidos a terceiros. Basta indício veemente. É levantado se a ação penal não vier em 60 dias.",
+    blocos: [
+      {
+        titulo: "Cabimento e requisitos (arts. 125 e 126)",
+        itens: [
+          "Cabe sequestro dos **bens imóveis** adquiridos pelo indiciado **com os proventos da infração**, **ainda que já transferidos a terceiro**.",
+          "Basta a existência de **indícios veementes** da proveniência ilícita.",
+        ],
+      },
+      {
+        titulo: "Quem pede e quando (arts. 127 a 129)",
+        itens: [
+          "O juiz decreta **de ofício**, a requerimento do **MP** ou do **ofendido**, ou por **representação da autoridade policial**.",
+          "Em **qualquer fase** do processo, **ou antes** de oferecida a denúncia ou queixa.",
+          "Feito o sequestro, o juiz manda **inscrever no Registro de Imóveis**.",
+          "Autuado **em apartado**; admite **embargos de terceiro**.",
+        ],
+      },
+      {
+        titulo: "Embargos (art. 130)",
+        itens: [
+          "Pelo **acusado**: os bens não foram adquiridos com os proventos da infração.",
+          "Pelo **terceiro adquirente a título oneroso**: comprou de **boa-fé**.",
+          "Esses embargos só são decididos **depois do trânsito em julgado da condenação**.",
+        ],
+      },
+      {
+        titulo: "Levantamento (art. 131)",
+        itens: [
+          "Ação penal não proposta em **60 dias** da conclusão da diligência.",
+          "Terceiro adquirente presta **caução**.",
+          "Extinção da punibilidade ou **absolvição** transitada em julgado.",
+        ],
+      },
+    ],
+    pegadinhas: [
+      "Sequestro só depois da denúncia (cabe até antes).",
+      "Exige prova cabal da origem ilícita (bastam indícios veementes).",
+      "Prazo de 30 dias para a ação penal (são 60).",
+      "Embargos do terceiro de boa-fé julgados antes da sentença (só após o trânsito em julgado da condenação).",
+    ],
+  },
 ];

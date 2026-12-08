@@ -145,10 +145,10 @@ const NIVEL: Record<string, number> = { PARTE: 0, LIVRO: 1, TITULO: 2, CAPITULO:
 const RE_DISPOSITIVO = /^(§|Par[áa]grafo\s+[úu]nico|[IVXLC]+\s*[-–—.]|[a-z]\)|\d{1,2}\s*[-–.)]\s|Pena\b)/;
 /** notas de rodapé e marcadores de trecho das NSCGJ */
 const RE_RUIDO =
-  /^(\d{1,3}\s+(Provs?\.|Comunicados?|Lei\b|Res\.|Portaria|Decreto)|\(?Vide\b|Mensagem de veto|Texto compilado|Vig[êe]ncia$|Presid[êe]ncia da Rep[úu]blica|Casa Civil|Secretaria-Geral|Subchefia|(?:[A-ZÀ-Ú]\s){3,}[A-ZÀ-Ú]$)/i;
+  /^(\d{1,3}\s+(Provs?\.|Comunicados?|Lei\b|Res\.|Portaria|Decreto)|\(?Vide\b|Mensagem de veto|Texto compilado|Vig[êe]ncia$|Presid[êe]ncia da Rep[úu]blica|Casa Civil|Secretaria-Geral|Subchefia|(?:[A-ZÀ-Ú]\s){3,}[A-ZÀ-Ú]$|-\s+(?:Inciso|§|Par[áa]grafo|Al[íi]nea|Artigo|Item|Caput|Vide)\b)/i;
 /** marcador de trecho das NSCGJ: "— Capítulo IV, Seção III (art. 196) —" */
 const RE_MARCADOR = /^—\s*(.*?)\s*—$/;
-const RE_ANOTACAO = /\s*\((?:Reda[çc][ãa]o dada|Inclu[íi]d[oa]|Acrescentad[oa]|Renumerad[oa]|Vide|Vig[êe]ncia|Promulga[çc][ãa]o|Regulamento|Produ[çc][ãa]o de efeito)[^)]*\)/gi;
+const RE_ANOTACAO = /\s*\((?:Reda[çc][ãa]o dada|Inclu[íi]d[oa]|Acrescentad[oa]|Renumerad[oa]|Vide|Vig[êe]ncia|Promulga[çc][ãa]o|Regulamento|Produ[çc][ãa]o de efeito)[^)]*\)|\s*\(NR\)/gi;
 
 function nivel(linha: string): number | null {
   if (RE_MARCADOR.test(linha)) return 3;

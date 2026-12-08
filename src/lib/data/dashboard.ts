@@ -137,15 +137,14 @@ export async function carregarDashboard(): Promise<DashboardData> {
   const { supabase, user } = await usuarioAtual();
   if (!user) redirect("/login");
 
-  const [progresso, ofensiva, config, flashcards, ciclo, editais] = await Promise.all([
+  const [progresso, config, atrasadas, ciclo, editais] = await Promise.all([
     supabase
       .from("progresso_diario")
       .select("dia, segundos_estudados, questoes_resolvidas, questoes_certas, flashcards_revisados")
       .gte("dia", somarDias(hoje, -21))
       .order("dia"),
-    supabase.rpc("calcular_ofensiva").single<{ atual: number; recorde: number; ativo_hoje: boolean }>(),
     supabase.from("configuracoes").select("meta_diaria_min").maybeSingle(),
-    supabase.from("flashcards").select("id", { count: "exact", head: true }).lte("vencimento", new Date().toISOString()),
+    supabase.from("revisoes_programadas").select("topico_id").eq("status", "pendente").lt("data_alvo", hoje),
     carregarCicloAtivo(supabase),
     supabase.from("editais").select("id", { count: "exact", head: true }),
   ]);
@@ -153,11 +152,6 @@ export async function carregarDashboard(): Promise<DashboardData> {
   const entrada: EntradaPainel = {
     modo: "real",
     hoje,
-    ofensiva: {
-      atual: ofensiva.data?.atual ?? 0,
-      recorde: ofensiva.data?.recorde ?? 0,
-      ativoHoje: ofensiva.data?.ativo_hoje ?? false,
-    },
     metaDiariaMin: config.data?.meta_diaria_min ?? 120,
     progresso: (progresso.data ?? []).map((p) => ({
       dia: p.dia,
@@ -166,7 +160,8 @@ export async function carregarDashboard(): Promise<DashboardData> {
       certas: p.questoes_certas,
       flashcards: p.flashcards_revisados,
     })),
-    flashcardsDevidos: flashcards.count ?? 0,
+    // revisões vencidas, contadas por tópico (a agenda junta as do mesmo tópico)
+    revisoesAtrasadas: new Set((atrasadas.data ?? []).map((r) => r.topico_id)).size,
     temEdital: (editais.count ?? 0) > 0,
     ciclo,
   };

@@ -207,7 +207,8 @@ export async function carregarEmenta(editalPedido?: string): Promise<DadosEmenta
   return {
     modo: "real",
     hoje,
-    editais: lista.map((e) => ({ id: e.id, nome: e.nome })),
+    // editais fora do foco ficam guardados, fora da lista
+    editais: lista.filter((e) => e.id === escolhido.id || e.id === ciclo?.edital.id).map((e) => ({ id: e.id, nome: e.nome })),
     edital: { id: escolhido.id, nome: escolhido.nome, banca: escolhido.banca, dataProva: escolhido.data_prova },
     disciplinas: montarArvore((linhas ?? []) as LinhaView[], ordem),
     conclusao,

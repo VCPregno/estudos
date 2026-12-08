@@ -4,6 +4,7 @@ import { z } from "zod";
 import { supabaseConfigurado } from "@/lib/env";
 import { corrigirSimulado } from "@/lib/simulado";
 import { usuarioAtual } from "@/lib/supabase/server";
+import { editalEmFoco } from "@/lib/data/foco";
 
 type Resultado<T = object> = ({ ok: true } & T) | { ok: false; erro: string };
 
@@ -54,6 +55,11 @@ export async function montarSimulado(config: ConfigSimulado): Promise<Resultado<
   } else {
     let q = supabase.from("questoes").select("id");
     if (c.data.disciplinaIds?.length) q = q.in("disciplina_id", c.data.disciplinaIds);
+    else {
+      // "todas as disciplinas" = as do edital em foco, não as de editais guardados
+      const foco = await editalEmFoco(supabase);
+      if (foco) q = q.eq("edital_id", foco);
+    }
     const [{ data: ids }, { data: status }] = await Promise.all([
       q,
       c.data.apenasNaoResolvidas ? supabase.from("v_questoes_status").select("questao_id, tentativas") : Promise.resolve({ data: null }),

@@ -56,4 +56,82 @@ export const LEGISLACAO_ESPECIAL: Resumo[] = [
       "Edital comum com 60 dias (60 é para executado ausente do país; o comum é 30).",
     ],
   },
+  {
+    topico: "Resolução n.º 354/2020 do Conselho Nacional de Justiça (artigos 1º; 8º a 10)",
+    ideia:
+      "A resolução do CNJ que permite audiências por vídeo e comunicação de atos por meio eletrônico. Para o oficial: citação e intimação podem ser cumpridas por WhatsApp, e-mail ou redes, com comprovante ou certidão detalhada.",
+    blocos: [
+      {
+        titulo: "Âmbito (art. 1º)",
+        itens: [
+          "Regulamenta audiências e sessões por **videoconferência e telepresenciais** e a **comunicação eletrônica** de atos processuais.",
+          "Vale para 1ª e 2ª instâncias das Justiças **Estadual, Federal, do Trabalho, Militar e Eleitoral** e para os **Tribunais Superiores**, **exceto o STF**.",
+        ],
+      },
+      {
+        titulo: "Citação e intimação eletrônicas (arts. 8º e 9º)",
+        itens: [
+          "Onde cabe citação ou intimação pelo **correio, por oficial de justiça ou pelo escrivão**, o ato pode ser cumprido por **meio eletrônico** que assegure que o destinatário **tomou conhecimento**.",
+          "As citações e intimações por meio eletrônico **previstas em lei** (CPC, art. 246, V, e Lei 11.419/2006) seguem a lei, não a resolução.",
+          "Partes e terceiros informam, na **primeira intervenção**, endereços eletrônicos e os mantêm atualizados.",
+          "Quem pede a citação ou intimação deve fornecer os dados para contato por **aplicativo de mensagens, redes sociais e e-mail**, salvo impossibilidade.",
+        ],
+      },
+      {
+        titulo: "Como se documenta (art. 10)",
+        itens: [
+          "Por **comprovante de envio e recebimento**, com dia e hora, **ou** por **certidão detalhada** de como o destinatário foi identificado e tomou conhecimento.",
+          "Pode ser cumprido pela **secretaria do juízo ou pelos oficiais de justiça**.",
+          "É **vedado** usar **mensagens públicas**, **salvo ocultação**.",
+        ],
+      },
+    ],
+    pegadinhas: [
+      "A resolução se aplica ao STF (é a exceção).",
+      "Comunicação eletrônica por mensagem pública sempre proibida (é permitida em caso de ocultação).",
+      "Só a secretaria pode cumprir por meio eletrônico (oficiais de justiça também podem).",
+      "Exige comprovante e certidão cumulativamente (é um ou outro).",
+    ],
+  },
+  {
+    topico: "Tomo I – Capítulo I: (art. 1º a 4º)",
+    ideia:
+      "Abertura das Normas da Corregedoria: missão, princípios e instrumentos de gestão. Cai como lista; leia os incisos do art. 2º mais de uma vez.",
+    blocos: [
+      {
+        titulo: "Missão (art. 1º)",
+        itens: [
+          "A Corregedoria se alinha às diretrizes do **CNJ**, da Presidência, do Conselho Superior da Magistratura e do Órgão Especial do TJ-SP, por um Judiciário voltado à **eficiência**, reconhecido como instrumento de **justiça, equidade e paz social**.",
+        ],
+      },
+      {
+        titulo: "Princípios institucionais (art. 2º)",
+        itens: [
+          "**Eticidade** · **imparcialidade** · **probidade** · **transparência** administrativa e processual · aperfeiçoamento da **qualidade e produtividade** · satisfação e bom atendimento do usuário, **sem discriminação** · **celeridade** processual · **acessibilidade** · responsabilidade **social e ambiental** · responsabilidade na **gestão da informação** · **credibilidade** · aprimoramento dos **canais de comunicação** · **modernização tecnológica**.",
+          "Observância **obrigatória, contínua e permanente**; regem a atuação normativa, orientadora, reorganizadora, fiscalizadora e disciplinar-punitiva.",
+        ],
+      },
+      {
+        titulo: "Conciliação (art. 3º)",
+        itens: [
+          "A Corregedoria **estimula a conciliação**, divulga decisões predominantes em litígios recorrentes e incentiva o debate sobre **dignidade da pessoa** e direitos fundamentais, para **prevenir conflitos**.",
+        ],
+      },
+      {
+        titulo: "Instrumentos de gestão (art. 4º)",
+        itens: [
+          "Desconcentração das decisões em **reuniões periódicas coordenadas pelo escrivão judicial**; gestão por atividades; procedimentos simplificados e padronizados.",
+          "Cultura de melhoria contínua; **cooperação e urbanidade** entre servidores; excelência no atendimento.",
+          "**Treinamento** e **revezamento** de atribuições para que todos dominem os serviços da unidade; identificação de talentos.",
+          "Satisfação do usuário: serviço célere, canal para críticas e reclamações, **trato cortês** e **linguagem clara e acessível**.",
+          "Coordenação e responsabilidade do **escrivão judicial**, com fiscalização do **Juiz Corregedor Permanente**, que pode indicar servidores para **elogio em ficha funcional**.",
+        ],
+      },
+    ],
+    pegadinhas: [
+      "Colocar \"publicidade\" ou \"legalidade\" entre os princípios do art. 2º (a lista fala em transparência e probidade).",
+      "Dizer que as reuniões periódicas são coordenadas pelo juiz (é o escrivão judicial).",
+      "Dizer que os instrumentos de gestão afastam as rotinas das Normas de Serviço (não afastam).",
+    ],
+  },
 ];

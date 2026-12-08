@@ -71,4 +71,55 @@ export const DIREITO_CIVIL: Resumo[] = [
       "Curadoria do ausente: descendentes antes dos pais (a ordem é cônjuge, pais, descendentes).",
     ],
   },
+  {
+    topico: "Pessoas jurídicas: classificação, início, desconsideração, associações e fundações (CC, arts. 40 a 45, 49, 50, 53 e 62)",
+    ideia:
+      "Saiba as listas (direito público interno, externo e privado), quando nasce a PJ privada (registro) e os requisitos da desconsideração: abuso por desvio de finalidade ou confusão patrimonial.",
+    blocos: [
+      {
+        titulo: "Classificação (arts. 40 a 42 e 44)",
+        itens: [
+          "**Direito público interno**: União; Estados, DF e Territórios; Municípios; **autarquias, inclusive associações públicas**; demais entidades de caráter público criadas por lei.",
+          "**Direito público externo**: Estados estrangeiros e todas as pessoas regidas pelo direito internacional público.",
+          "**Direito privado**: associações; sociedades; fundações; organizações religiosas; partidos políticos; empreendimentos de economia solidária. (A EIRELI saiu da lista.)",
+          "Organizações religiosas: criação e funcionamento **livres**; o poder público não pode negar reconhecimento ou registro.",
+        ],
+      },
+      {
+        titulo: "Responsabilidade e início (arts. 43 e 45)",
+        itens: [
+          "**Art. 43** PJ de direito público interno responde pelos danos que seus agentes causarem nessa qualidade, com **regresso** contra o agente que agiu com **culpa ou dolo**.",
+          "**Art. 45** A PJ de direito privado começa a existir com a **inscrição do ato constitutivo no registro** (com autorização do Executivo, quando necessária).",
+          "Prazo para anular a constituição por defeito: **decadência em 3 anos**, contados da publicação da inscrição.",
+        ],
+      },
+      {
+        titulo: "Administração e desconsideração (arts. 49 e 50)",
+        itens: [
+          "**Art. 49** Faltando administração, o juiz, a pedido de **qualquer interessado**, nomeia **administrador provisório**.",
+          "**Art. 50** Abuso da personalidade = **desvio de finalidade** ou **confusão patrimonial**. O juiz, a pedido da **parte ou do MP** (quando intervier), estende os efeitos aos bens de **administradores ou sócios beneficiados** pelo abuso.",
+          "**Desvio de finalidade**: usar a PJ com o propósito de **lesar credores** ou praticar ilícitos.",
+          "**Confusão patrimonial**: sociedade paga obrigações do sócio (ou o contrário) repetidamente; transferência de ativos ou passivos sem contraprestação; outros atos contra a autonomia patrimonial.",
+          "Vale também ao contrário (**desconsideração inversa**).",
+          "**Grupo econômico**, por si só, **não** autoriza. Expandir ou mudar a finalidade da atividade **não** é desvio de finalidade.",
+          "Juiz **não** desconsidera de ofício.",
+        ],
+      },
+      {
+        titulo: "Associações e fundações (arts. 53 e 62)",
+        itens: [
+          "**Associação**: união de pessoas para **fins não econômicos**; entre os associados **não há direitos e obrigações recíprocos**.",
+          "**Fundação**: o instituidor faz, por **escritura pública ou testamento**, **dotação especial de bens livres**, especificando o fim.",
+          "Fins permitidos: assistência social; cultura e patrimônio histórico e artístico; educação; saúde; segurança alimentar; meio ambiente; pesquisa científica e tecnologia; ética, cidadania, democracia e direitos humanos; atividades religiosas.",
+        ],
+      },
+    ],
+    pegadinhas: [
+      "PJ privada começa com o ato constitutivo (começa com a inscrição no registro).",
+      "Desconsideração decretada de ofício (exige requerimento da parte ou do MP).",
+      "Grupo econômico basta para desconsiderar (não basta).",
+      "Fundação criada por instrumento particular (escritura pública ou testamento).",
+      "Associados têm direitos e obrigações recíprocos (não têm).",
+    ],
+  },
 ];

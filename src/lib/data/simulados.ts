@@ -2,6 +2,7 @@ import "server-only";
 import { supabaseConfigurado } from "@/lib/env";
 import { PROVA_DEMO, QUESTOES_DEMO } from "@/lib/simulado/demo";
 import { usuarioAtual } from "@/lib/supabase/server";
+import { editalEmFoco } from "./foco";
 
 const DEMO: OpcoesSimulado = {
   modo: "demo",
@@ -25,8 +26,11 @@ export async function carregarOpcoesSimulado(): Promise<OpcoesSimulado> {
   const { supabase, user } = await usuarioAtual();
   if (!user) return DEMO;
 
+  const foco = await editalEmFoco(supabase);
+  let consulta = supabase.from("questoes").select("id, prova, disciplina_id, disciplinas(nome)").limit(5000);
+  if (foco) consulta = consulta.eq("edital_id", foco);
   const [{ data: qs }, { data: status }, { data: sims }] = await Promise.all([
-    supabase.from("questoes").select("id, prova, disciplina_id, disciplinas(nome)").limit(5000),
+    consulta,
     supabase.from("v_questoes_status").select("questao_id, tentativas"),
     supabase.from("simulados").select("id, titulo, nota, acertos, total, duracao_seg, created_at").order("created_at", { ascending: false }).limit(50),
   ]);

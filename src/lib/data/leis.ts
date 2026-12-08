@@ -2,7 +2,7 @@ import "server-only";
 import { supabaseConfigurado } from "@/lib/env";
 import type { Marcacao } from "@/lib/leis";
 import { usuarioAtual } from "@/lib/supabase/server";
-import { type OpcaoDisciplina, carregarDisciplinasComTopicos } from "./flashcards";
+import { type OpcaoDisciplina, carregarDisciplinasComTopicos } from "./disciplinas";
 
 export interface LeiResumo {
   id: string;
@@ -35,7 +35,8 @@ export async function carregarLeis(): Promise<{ modo: "demo" | "real"; leis: Lei
   return {
     modo: "real",
     disciplinas,
-    leis: (data ?? []).map((l) => ({
+    // lei ligada a uma disciplina de edital fora do foco fica guardada, fora da lista
+    leis: (data ?? []).filter((l) => !l.disciplina_id || nomes.has(l.disciplina_id) || disciplinas.length === 0).map((l) => ({
       id: l.id,
       titulo: l.titulo,
       sigla: l.sigla,

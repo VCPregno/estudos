@@ -69,4 +69,116 @@ export const DIREITO_PENAL: Resumo[] = [
       "Crime praticado por brasileiro no exterior como incondicionado (é condicionado).",
     ],
   },
+  {
+    topico: "Ação penal pública e privada, representação, queixa, renúncia e perdão (CP, arts. 100 a 106)",
+    ideia:
+      "A ação é pública, salvo quando a lei diz que é privada. Renúncia vem antes da ação e é unilateral; perdão vem durante a ação privada e precisa ser aceito. Os dois se estendem a todos os autores.",
+    blocos: [
+      {
+        titulo: "Espécies (arts. 100 e 101)",
+        itens: [
+          "Regra: ação **pública**. É **privada** quando a lei declara expressamente.",
+          "Pública **condicionada**: depende de **representação** do ofendido ou de **requisição do Ministro da Justiça**, quando a lei exigir.",
+          "Privada: **queixa** do ofendido ou de quem tenha qualidade para representá-lo; morto ou ausente, passa a **CADI**.",
+          "Privada **subsidiária**: cabe se o MP não oferece denúncia no prazo.",
+          "**Crime complexo** (art. 101): se algum elemento é crime de ação pública, cabe ação pública para o todo.",
+        ],
+      },
+      {
+        titulo: "Representação e decadência (arts. 102 e 103)",
+        itens: [
+          "A representação é **irretratável depois de oferecida a denúncia**.",
+          "Decadência: **6 meses** do dia em que o ofendido **soube quem é o autor**; na subsidiária, do fim do prazo do MP.",
+        ],
+      },
+      {
+        titulo: "Renúncia (art. 104)",
+        itens: [
+          "Antes da queixa; **expressa ou tácita**; **unilateral** (não depende de aceitação).",
+          "Tácita: ato **incompatível** com a vontade de processar.",
+          "**Receber indenização** do dano causado pelo crime **não** é renúncia tácita.",
+          "A renúncia em relação a um dos autores **se estende a todos** (CPP, art. 49).",
+        ],
+      },
+      {
+        titulo: "Perdão do ofendido (arts. 105 e 106)",
+        itens: [
+          "Só nos crimes de ação **privada**; **obsta o prosseguimento** da ação.",
+          "Processual ou extraprocessual, **expresso ou tácito**.",
+          "**Bilateral**: se o querelado **recusa**, não produz efeito.",
+          "Concedido a um dos querelados, **aproveita a todos** (mas só extingue para quem aceitar). Concedido por um dos ofendidos, **não prejudica o direito dos outros**.",
+          "Não cabe perdão **depois do trânsito em julgado** da condenação.",
+        ],
+      },
+    ],
+    pegadinhas: [
+      "Perdão é unilateral (é bilateral; renúncia é que é unilateral).",
+      "Receber indenização do dano equivale a renúncia tácita (não equivale).",
+      "Perdão cabe na ação pública condicionada (só na privada).",
+      "Perdão concedido por um dos ofendidos extingue a ação dos demais (não prejudica os outros).",
+    ],
+  },
+  {
+    topico: "Extinção da punibilidade e prescrição (CP, arts. 107 a 120)",
+    ideia:
+      "Decore a lista do art. 107 e a tabela do art. 109. Depois entenda as reduções (menor de 21 e maior de 70) e as causas que interrompem a prescrição. A banca cobra números.",
+    blocos: [
+      {
+        titulo: "Causas de extinção (art. 107)",
+        itens: [
+          "**Morte** do agente.",
+          "**Anistia, graça ou indulto**.",
+          "Lei que não considera mais o fato crime (**abolitio criminis**).",
+          "**Prescrição, decadência ou perempção**.",
+          "**Renúncia** ao direito de queixa ou **perdão aceito**, nos crimes de ação privada.",
+          "**Retratação** do agente, nos casos em que a lei admite.",
+          "**Perdão judicial**, nos casos previstos em lei.",
+          "**Art. 108** A extinção da punibilidade de crime que é pressuposto, elemento ou circunstância agravante de outro **não se estende** a este.",
+        ],
+      },
+      {
+        titulo: "Tabela da prescrição (art. 109)",
+        itens: [
+          "Pena máxima **superior a 12 anos**: prescreve em **20 anos**.",
+          "**Mais de 8 até 12**: **16 anos**.",
+          "**Mais de 4 até 8**: **12 anos**.",
+          "**Mais de 2 até 4**: **8 anos**.",
+          "**De 1 até 2**: **4 anos**.",
+          "**Menos de 1 ano**: **3 anos**.",
+          "Penas **restritivas de direitos**: mesmos prazos das privativas. **Multa** sozinha: **2 anos** (art. 114).",
+        ],
+      },
+      {
+        titulo: "Prescrição depois da condenação (art. 110)",
+        itens: [
+          "Depois do trânsito em julgado, regula-se pela **pena aplicada**, com os mesmos prazos; aumenta de **1/3** se o condenado é **reincidente**.",
+          "Com trânsito para a acusação, conta pela pena aplicada, mas **não pode ter termo inicial anterior à denúncia ou queixa**.",
+        ],
+      },
+      {
+        titulo: "Começo do prazo (art. 111)",
+        itens: [
+          "Do dia em que o crime **se consumou**; na tentativa, do dia em que **cessou a atividade**; nos permanentes, do dia em que **cessou a permanência**.",
+          "Bigamia e falsificação de registro civil: da data em que o fato **se tornou conhecido**.",
+          "Crimes contra a dignidade sexual ou violentos contra **criança ou adolescente**: da data em que a vítima **faz 18 anos**, salvo se a ação já foi proposta.",
+        ],
+      },
+      {
+        titulo: "Redução, interrupção e outras regras (arts. 115 a 120)",
+        itens: [
+          "**Art. 115** Prazos caem **pela metade** se o agente era **menor de 21 na data do crime** ou **maior de 70 na data da sentença**.",
+          "**Art. 117 interrompem** (o prazo recomeça do zero): **recebimento** da denúncia ou queixa; **pronúncia**; decisão que **confirma** a pronúncia; **publicação** de sentença ou acórdão condenatório recorrível; **início ou continuação** do cumprimento da pena; **reincidência**.",
+          "**Art. 118** Penas mais leves prescrevem **com as mais graves**.",
+          "**Art. 119** No concurso de crimes, a extinção incide sobre a pena **de cada um, isoladamente**.",
+          "**Art. 120** A sentença que concede **perdão judicial** não conta para **reincidência**.",
+        ],
+      },
+    ],
+    pegadinhas: [
+      "Redução pela metade para maior de 70 na data do crime (é na data da sentença; para o menor de 21 é na data do crime).",
+      "Oferecimento da denúncia interrompe a prescrição (é o recebimento).",
+      "Pena inferior a 1 ano prescreve em 2 anos (são 3; 2 anos é para multa sozinha).",
+      "Extinção da punibilidade do crime-meio se estende ao crime-fim (não se estende, art. 108).",
+    ],
+  },
 ];
