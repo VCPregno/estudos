@@ -11,6 +11,7 @@ import { Input, Label } from "@/components/ui/primitives";
 import { useHidratado } from "@/components/timer/use-encerrar-sessao";
 import type { DadosEstudar } from "@/lib/data/estudar";
 import type { ArtigoRecortado, Dispositivo } from "@/lib/leis/recorte";
+import { assuntoParaBusca, disciplinaNosBancos } from "@/lib/questoes/filtro";
 import { cn } from "@/lib/utils";
 import { useSessaoTimer } from "@/stores/sessao-timer";
 
@@ -109,7 +110,7 @@ export function PaginaEstudar({ dados }: { dados: DadosEstudar }) {
 
   const rodandoAqui = hidratado && timer.status !== "parado" && timer.contexto?.topicoId === topico.id;
   const rodandoOutro = hidratado && timer.status !== "parado" && !rodandoAqui;
-  const assunto = topico.titulo.replace(/\s*\([^)]*\)\s*$/, "").replace(/\.$/, "");
+  const assunto = assuntoParaBusca(topico.titulo, topico.disciplina);
 
   function alternarTeoria() {
     const nova = !teoria;
@@ -125,7 +126,7 @@ export function PaginaEstudar({ dados }: { dados: DadosEstudar }) {
 
   function copiarAssunto() {
     void navigator.clipboard?.writeText(assunto).then(
-      () => toast.success("Assunto copiado. Cole no filtro do QConcursos."),
+      () => toast.success("Assunto copiado. Procure o mais parecido no filtro de assuntos."),
       () => toast.error("Não deu para copiar."),
     );
   }
@@ -301,16 +302,26 @@ export function PaginaEstudar({ dados }: { dados: DadosEstudar }) {
         <div className="grid gap-4 md:grid-cols-2">
           <div className="rounded-lg border bg-card p-4">
             <h3 className="font-semibold">No QConcursos</h3>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Filtre por <strong className="text-foreground">banca Vunesp</strong> e pelo assunto abaixo. Faça 10 a 15. Cada erro: volte ao artigo
-              e grife.
+            <dl className="mt-2 grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1.5 text-sm">
+              <dt className="text-muted-foreground">Disciplina</dt>
+              <dd className="font-medium">{disciplinaNosBancos(topico.disciplina)}</dd>
+              <dt className="text-muted-foreground">Assunto</dt>
+              <dd className="flex min-w-0 items-center gap-1">
+                <span className="min-w-0 truncate font-medium">{assunto}</span>
+                <Button size="icon-sm" variant="ghost" onClick={copiarAssunto} aria-label="Copiar assunto">
+                  <Copy />
+                </Button>
+              </dd>
+              <dt className="text-muted-foreground">Banca</dt>
+              <dd className="font-medium">Vunesp</dd>
+              <dt className="text-muted-foreground">Órgão</dt>
+              <dd className="font-medium">TJ-SP</dd>
+            </dl>
+            <p className="mt-2 text-xs text-muted-foreground">
+              O assunto no banco raramente tem esse nome exato: escolha o mais parecido na árvore da disciplina. Veio pouca questão? Tire o órgão e
+              filtre <strong className="text-foreground">escolaridade médio</strong>. Pule prova de juiz, delegado, procurador, defensor e cartório:
+              cobram além do seu edital. Faça 10 a 15; cada erro, volte ao artigo e grife.
             </p>
-            <div className="mt-3 flex items-center gap-2 rounded-md border bg-muted/40 px-3 py-2 text-sm">
-              <span className="min-w-0 flex-1 truncate">{assunto}</span>
-              <Button size="icon-sm" variant="ghost" onClick={copiarAssunto} aria-label="Copiar assunto">
-                <Copy />
-              </Button>
-            </div>
             <Button asChild variant="outline" size="sm" className="mt-3">
               <a href="https://www.qconcursos.com/questoes-de-concursos/questoes" target="_blank" rel="noreferrer">
                 Abrir o QConcursos
