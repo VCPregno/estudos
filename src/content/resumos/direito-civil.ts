@@ -1,0 +1,74 @@
+import type { Resumo } from "./index";
+
+export const DIREITO_CIVIL: Resumo[] = [
+  {
+    topico: "Pessoas naturais: personalidade, capacidade, direitos da personalidade e ausência (CC, arts. 1º a 25)",
+    ideia:
+      "Personalidade começa no nascimento com vida (nascituro tem direitos protegidos). Depois do Estatuto da Pessoa com Deficiência, absolutamente incapaz é só o menor de 16. A banca cobra a lista de emancipação, quem defende a personalidade do morto e a ordem da curadoria do ausente.",
+    blocos: [
+      {
+        titulo: "Personalidade (arts. 1º, 2º, 6º a 8º)",
+        itens: [
+          "**Art. 1º** Toda pessoa é capaz de direitos e deveres na ordem civil.",
+          "**Art. 2º** A personalidade começa do **nascimento com vida**; a lei põe a salvo, **desde a concepção**, os direitos do **nascituro**.",
+          "**Art. 6º** A existência termina com a **morte**. Presume-se a morte do **ausente** quando a lei autoriza a **sucessão definitiva**.",
+          "**Art. 7º Morte presumida sem decretação de ausência**: morte **extremamente provável** de quem estava em perigo de vida; ou desaparecido em campanha ou prisioneiro não encontrado em até **2 anos após o fim da guerra**. Só depois de esgotadas as buscas; a sentença fixa a **data provável** do falecimento.",
+          "**Art. 8º Comoriência**: morrendo na mesma ocasião sem saber quem morreu primeiro, presumem-se **simultaneamente mortos**.",
+        ],
+      },
+      {
+        titulo: "Incapacidade (arts. 3º e 4º)",
+        itens: [
+          "**Absolutamente incapaz**: só o **menor de 16 anos**.",
+          "**Relativamente incapazes**: maiores de **16 e menores de 18**; **ébrios habituais e viciados em tóxico**; quem, por causa transitória ou permanente, **não puder exprimir sua vontade**; **pródigos**.",
+          "A capacidade dos **indígenas** é regulada por legislação especial.",
+          "Deficiência, por si só, **não** gera incapacidade.",
+        ],
+      },
+      {
+        titulo: "Fim da menoridade e emancipação (art. 5º)",
+        itens: [
+          "Menoridade cessa aos **18 anos completos**.",
+          "**Voluntária**: concessão dos **pais** (ou de um, na falta do outro), por **instrumento público**, **sem homologação judicial**, com o menor tendo **16 anos completos**.",
+          "**Judicial**: sentença do juiz, **ouvido o tutor**, menor com 16 completos.",
+          "**Legal**: **casamento**; **emprego público efetivo**; **colação de grau** em curso superior; **estabelecimento civil ou comercial** ou **relação de emprego** que dê ao menor com 16 completos **economia própria**.",
+        ],
+      },
+      {
+        titulo: "Registro e averbação (arts. 9º e 10)",
+        itens: [
+          "**Registram-se**: nascimentos, casamentos e óbitos; emancipação por outorga dos pais ou sentença; interdição; sentença de **ausência** e de **morte presumida**.",
+          "**Averbam-se**: sentenças de nulidade/anulação de casamento, divórcio, separação e restabelecimento da sociedade conjugal; atos que declaram ou reconhecem **filiação**.",
+        ],
+      },
+      {
+        titulo: "Direitos da personalidade (arts. 11 a 21)",
+        itens: [
+          "São **intransmissíveis e irrenunciáveis**; seu exercício **não pode sofrer limitação voluntária**, salvo casos previstos em lei.",
+          "**Art. 12** Pode-se exigir que cesse a ameaça ou lesão e pedir perdas e danos. **Morto**: legitimados o **cônjuge sobrevivente, parente em linha reta ou colateral até o 4º grau**.",
+          "**Art. 13** Proibida a disposição do próprio corpo que cause **diminuição permanente** da integridade ou contrarie os bons costumes, **salvo exigência médica**; admitida para **transplante**.",
+          "**Art. 14** Disposição **gratuita** do corpo para **depois da morte**, com objetivo científico ou altruístico, é válida e **revogável a qualquer tempo**.",
+          "**Art. 15** Ninguém é constrangido a tratamento médico ou cirurgia **com risco de vida**.",
+          "**Arts. 16 a 19** Direito ao **nome** (prenome e sobrenome); não pode ser exposto ao desprezo público, mesmo sem intenção difamatória; não se usa nome alheio em **propaganda comercial** sem autorização; **pseudônimo** de atividade lícita tem a mesma proteção.",
+          "**Art. 20** Uso de imagem, palavra ou escritos pode ser proibido se atingir honra, boa fama ou respeitabilidade, ou tiver **fim comercial**, salvo autorização ou necessidade da justiça/ordem pública. **Morto ou ausente**: legitimados **cônjuge, ascendentes ou descendentes** (aqui **não** entram colaterais).",
+          "**Art. 21** A vida privada da pessoa natural é **inviolável**.",
+        ],
+      },
+      {
+        titulo: "Ausência: curadoria dos bens (arts. 22 a 25)",
+        itens: [
+          "Pessoa desaparece do domicílio sem notícia e **sem deixar representante ou procurador**: o juiz, a pedido de **qualquer interessado ou do MP**, declara a ausência e nomeia **curador**.",
+          "Também quando deixa mandatário que **não quer, não pode** continuar ou tem **poderes insuficientes**.",
+          "Ordem do curador: **cônjuge** (se não separado judicialmente ou de fato há mais de **2 anos** antes da declaração) → **pais** → **descendentes** (os mais próximos antes dos mais remotos) → escolha do **juiz**.",
+        ],
+      },
+    ],
+    pegadinhas: [
+      "Colocar deficiente mental ou quem não pode exprimir vontade como absolutamente incapaz (hoje é relativamente; absolutamente só o menor de 16).",
+      "Emancipação pelos pais exige homologação judicial (não exige; basta instrumento público).",
+      "Art. 20 com colaterais até o 4º grau (isso é o art. 12; no art. 20 só cônjuge, ascendentes e descendentes).",
+      "Disposição do corpo para depois da morte irrevogável ou onerosa (é gratuita e revogável a qualquer tempo).",
+      "Curadoria do ausente: descendentes antes dos pais (a ordem é cônjuge, pais, descendentes).",
+    ],
+  },
+];

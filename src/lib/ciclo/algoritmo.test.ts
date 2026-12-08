@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   calcularRitmo,
+  consolidarRevisoesVencidas,
   estimarConclusao,
   gerarPlanoFixo,
   itensAtrasados,
@@ -293,5 +294,29 @@ describe("modo fixo", () => {
     expect(plano.dias[0].data).toBe(SEGUNDA);
     const itens = plano.dias.map((d) => ({ data: d.data, status: d.data === SEGUNDA ? "concluido" : "pendente" }));
     expect(itensAtrasados(itens, "2026-10-22").map((i) => i.data)).toEqual(["2026-10-20", "2026-10-21"]);
+  });
+});
+
+describe("consolidarRevisoesVencidas", () => {
+  it("junta as vencidas do mesmo tópico na de número maior, com a data mais antiga", () => {
+    const r = consolidarRevisoesVencidas(
+      [
+        { id: "a1", topicoId: "A", disciplinaId: "d", numero: 1, dataAlvo: "2026-10-30" },
+        { id: "a2", topicoId: "A", disciplinaId: "d", numero: 2, dataAlvo: "2026-11-06" },
+        { id: "a3", topicoId: "A", disciplinaId: "d", numero: 3, dataAlvo: "2026-12-29" },
+        { id: "b1", topicoId: "B", disciplinaId: "d", numero: 1, dataAlvo: "2026-12-01" },
+      ],
+      "2026-12-08",
+    );
+    expect(r).toHaveLength(3);
+    expect(r.find((x) => x.topicoId === "A" && x.dataAlvo < "2026-12-08")).toEqual({
+      id: "a2",
+      topicoId: "A",
+      disciplinaId: "d",
+      numero: 2,
+      dataAlvo: "2026-10-30",
+    });
+    expect(r.some((x) => x.id === "a3")).toBe(true);
+    expect(r.some((x) => x.id === "b1")).toBe(true);
   });
 });

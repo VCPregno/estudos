@@ -263,6 +263,27 @@ function Configurar({
         ))}
       </div>
 
+      <div className="flex flex-col gap-2 rounded-lg border border-dashed px-4 py-3 text-sm sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-muted-foreground">
+          <strong className="font-medium text-foreground">Formato TJ-SP 2026:</strong> 70 questões (15 de Português, 40 específicas, 15 gerais) e 2
+          discursivas, tudo em 5 h. Treine 4 h de objetiva e depois as discursivas na Redação.
+        </p>
+        <Button
+          size="sm"
+          variant="outline"
+          disabled={!opcoes.disciplinas.length}
+          onClick={() => {
+            setOrigem("mix");
+            setDiscs(new Set());
+            setQuantidade(70);
+            setNaoResolvidas(false);
+            setTempo(240);
+          }}
+        >
+          Usar este formato
+        </Button>
+      </div>
+
       {origem === "prova" ? (
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="sim-prova">Prova</Label>
@@ -349,7 +370,7 @@ function Configurar({
         </label>
       </div>
       <p className="-mt-2 text-xs text-muted-foreground">
-        Sugestão: 3 minutos por questão, o ritmo de uma prova de 60 questões em 4 horas com a redação. Sem gabarito até entregar.
+        Sugestão: 3 a 3,5 minutos por questão. Na prova de Oficial do TJ-SP 2026 são 70 questões e 2 discursivas em 5 horas. Sem gabarito até entregar.
       </p>
 
       <div>

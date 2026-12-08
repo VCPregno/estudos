@@ -2,7 +2,7 @@
 
 import { refresh } from "next/cache";
 import { z } from "zod";
-import { montarFilaTeoria, registrarEstudoNoCiclo } from "@/lib/ciclo";
+import { hojeEmSaoPaulo, montarFilaTeoria, registrarEstudoNoCiclo } from "@/lib/ciclo";
 import { carregarCicloAtivo } from "@/lib/data/dashboard";
 import { supabaseConfigurado } from "@/lib/env";
 import { usuarioAtual } from "@/lib/supabase/server";
@@ -84,6 +84,15 @@ export async function salvarSessao(dados: unknown): Promise<ResultadoSalvarSessa
 
   if (s.contexto.tipo === "revisao" && s.contexto.revisaoId && uuid.safeParse(s.contexto.revisaoId).success) {
     await supabase.from("revisoes_programadas").update({ status: "feita" }).eq("id", s.contexto.revisaoId);
+    // a agenda junta as revisões vencidas do mesmo tópico numa só; feita esta, as outras também estão
+    if (s.contexto.topicoId && uuid.safeParse(s.contexto.topicoId).success) {
+      await supabase
+        .from("revisoes_programadas")
+        .update({ status: "feita" })
+        .eq("topico_id", s.contexto.topicoId)
+        .eq("status", "pendente")
+        .lt("data_alvo", hojeEmSaoPaulo());
+    }
   }
 
   const { data: novas } = await supabase.rpc("verificar_conquistas");

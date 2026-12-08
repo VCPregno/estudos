@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ChevronDown, ListChecks, Loader2, Scale, Sparkles } from "lucide-react";
+import { BookOpenText, ChevronDown, ListChecks, Loader2, Scale, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { definirTipoFonte, marcarTeoria } from "@/app/actions/ementa";
 import { Button } from "@/components/ui/button";
@@ -309,8 +309,12 @@ function Linha({
           {l.codigo && <span className="tabular shrink-0 text-muted-foreground">{l.codigo}</span>}
           <span className={cn("min-w-0", feita && "text-muted-foreground")}>{l.titulo}</span>
         </label>
-        {(tipo || l.fonte || l.questoesBanco > 0) && (
+        {(
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
+            <Link href={`/estudar/${l.id}`} className="inline-flex items-center gap-1 font-medium text-foreground underline-offset-4 hover:underline">
+              <BookOpenText className="size-3.5" />
+              Estudar
+            </Link>
             {tipo && (
               <span className="relative inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5">
                 <span aria-hidden className="size-1.5 rounded-full" style={{ background: `var(--disc-${TIPOS[tipo].cor})` }} />
