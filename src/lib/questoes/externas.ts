@@ -1,4 +1,4 @@
-/** Sessões que só registram questões feitas fora do app (QConcursos etc.) guardam "qexterno:feitas:certas" em notas. */
+/** Sessões que só registram questões feitas fora do app (Gran Questões etc.) guardam "qexterno:feitas:certas" em notas. */
 export const MARCA_QUESTOES_EXTERNAS = "qexterno";
 
 export function notaQuestoesExternas(feitas: number, certas: number) {
