@@ -611,9 +611,12 @@ export function PaginaEstudar({
                         {a.nome}
                         <ExternalLink className="size-3 shrink-0 text-muted-foreground" />
                       </a>
-                      {a.caminho && (
+                      {(a.caminho || a.disciplina) && (
                         <span className="block text-xs text-muted-foreground">
-                          em {a.caminho}
+                          em{" "}
+                          {[a.disciplina, a.caminho]
+                            .filter(Boolean)
+                            .join(" › ")}
                         </span>
                       )}
                     </li>
@@ -648,6 +651,16 @@ export function PaginaEstudar({
             de juiz, delegado, procurador, defensor e cartório: cobram além do
             seu edital. {metaQuestoes}
           </p>
+          {!revisao && (
+            <p className="mt-2 text-xs text-muted-foreground">
+              <strong className="font-medium text-foreground">
+                Veio menos de 10?
+              </strong>{" "}
+              {portugues
+                ? "Tire a escolaridade e a instituição, mas mantenha a Vunesp: em Português o estilo da banca pesa."
+                : "Primeiro tire a escolaridade; ainda pouco, tire a banca. FCC, FGV e Cebraspe cobram os mesmos artigos."}
+            </p>
+          )}
           <Button asChild variant="outline" size="sm" className="mt-3">
             <a
               href={
