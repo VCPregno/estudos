@@ -5,7 +5,7 @@ import { z } from "zod";
 import { hojeEmSaoPaulo, montarFilaTeoria, registrarEstudoNoCiclo } from "@/lib/ciclo";
 import { carregarCicloAtivo } from "@/lib/data/dashboard";
 import { supabaseConfigurado } from "@/lib/env";
-import { notaQuestoesExternas } from "@/lib/questoes/externas";
+import { NOTA_VIDEO_VISTO, notaQuestoesExternas } from "@/lib/questoes/externas";
 import { usuarioAtual } from "@/lib/supabase/server";
 
 const SessaoSchema = z.object({
@@ -156,5 +156,44 @@ export async function registrarQuestoesExternas(dados: unknown): Promise<{ ok: t
   });
   if (e2) return { ok: false, erro: `Registrado no tópico, mas não no gráfico do dia: ${e2.message}` };
   refresh();
+  return { ok: true };
+}
+
+const VideoVistoSchema = z.object({
+  topicoId: z.uuid(),
+  disciplinaId: z.uuid(),
+  visto: z.boolean(),
+});
+
+/** Marca (ou desmarca) que o vídeo do tópico já foi visto, para a página abrir no passo certo quando ele voltar. */
+export async function marcarVideoVisto(dados: unknown): Promise<{ ok: true } | { ok: false; erro: string }> {
+  const parsed = VideoVistoSchema.safeParse(dados);
+  if (!parsed.success) return { ok: false, erro: "Dados inválidos." };
+  if (!supabaseConfigurado()) return { ok: false, erro: "Precisa do Supabase configurado." };
+  const { supabase, user } = await usuarioAtual();
+  if (!user) return { ok: false, erro: "Sessão expirada. Entre de novo." };
+  const { topicoId, disciplinaId, visto } = parsed.data;
+
+  if (visto) {
+    const agora = new Date().toISOString();
+    const { error } = await supabase.from("sessoes_estudo").insert({
+      tipo: "livre",
+      disciplina_id: disciplinaId,
+      topico_id: topicoId,
+      inicio: agora,
+      fim: agora,
+      segundos_liquidos: 0,
+      notas: NOTA_VIDEO_VISTO,
+    });
+    if (error) return { ok: false, erro: `Não deu para salvar: ${error.message}` };
+  } else {
+    const { error } = await supabase
+      .from("sessoes_estudo")
+      .delete()
+      .eq("topico_id", topicoId)
+      .eq("tipo", "livre")
+      .eq("notas", NOTA_VIDEO_VISTO);
+    if (error) return { ok: false, erro: `Não deu para salvar: ${error.message}` };
+  }
   return { ok: true };
 }

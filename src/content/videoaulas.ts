@@ -34,18 +34,8 @@ const a = (n: number, titulo: string, duracao: string): Aula => ({
 
 /** Chave: título do tópico sem a referência entre parênteses do fim. */
 const TABELA: Record<string, AulasNoCurso> = {
-  // Língua Portuguesa
-  "Análise, compreensão e interpretação de diversos tipos de textos verbais, não verbais, literários e não literários.":
-    {
-      disciplina: "Língua Portuguesa",
-      topico: "Tópico 1 – Compreensão e Interpretação de Texto",
-      professor: "Vânia Araújo",
-      aulas: [
-        a(3, "Elementos de comunicação", "31:31"),
-        a(4, "Elementos de comunicação II", "29:09"),
-      ],
-      parcial: true,
-    },
+  // Língua Portuguesa (as aulas de "Elementos de comunicação" ficaram de fora:
+  // pouco ajudam em interpretação, que se aprende fazendo questão)
   "Ponto de vista do autor.": {
     disciplina: "Língua Portuguesa",
     topico: "Tópico 1 – Compreensão e Interpretação de Texto",

@@ -20,7 +20,8 @@ import {
 
 /** Página do tópico; a revisão abre no modo revisão (questões primeiro). */
 function hrefEstudo(item: ItemPainel) {
-  return `/estudar/${item.topicoId}${item.tipo === "revisao" ? "?revisao=1" : ""}`;
+  // teoria leva o tempo do bloco, para a página Estudar dizer o que cabe nele
+  return `/estudar/${item.topicoId}${item.tipo === "revisao" ? "?revisao=1" : `?min=${item.minutos}`}`;
 }
 
 function contextoDoItem(item: ItemPainel): ContextoSessao {

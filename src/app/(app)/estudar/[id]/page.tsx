@@ -5,6 +5,7 @@ import { connection } from "next/server";
 import { Skeleton } from "@/components/ui/primitives";
 import { PaginaEstudar } from "@/features/estudar/pagina-estudar";
 import { carregarEstudo } from "@/lib/data/estudar";
+import { lerMinutos } from "@/lib/estudo/plano-bloco";
 
 export const metadata: Metadata = { title: "Estudar" };
 
@@ -38,5 +39,5 @@ async function Conteudo({
   const [{ id }, sp] = await Promise.all([params, searchParams]);
   const dados = await carregarEstudo(id);
   if (!dados) notFound();
-  return <PaginaEstudar dados={dados} revisao={sp.revisao === "1"} />;
+  return <PaginaEstudar dados={dados} revisao={sp.revisao === "1"} minutos={lerMinutos(sp.min)} />;
 }

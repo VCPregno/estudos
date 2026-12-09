@@ -2,7 +2,7 @@ import "server-only";
 import { type Resumo, resumoDoTopico } from "@/content/resumos";
 import { supabaseConfigurado } from "@/lib/env";
 import { type ArtigoRecortado, acharLei, lerReferencia, recortar } from "@/lib/leis/recorte";
-import { lerQuestoesExternas } from "@/lib/questoes/externas";
+import { lerQuestoesExternas, NOTA_VIDEO_VISTO } from "@/lib/questoes/externas";
 import { usuarioAtual } from "@/lib/supabase/server";
 import { indiceDeCor } from "./painel";
 
@@ -27,6 +27,8 @@ export interface DadosEstudar {
   questoesNoBanco: number;
   /** questões feitas fora do app (Gran Questões) e registradas neste tópico */
   questoesExternas: { feitas: number; certas: number };
+  /** já marcou "Vi o vídeo" neste tópico */
+  videoVisto: boolean;
 }
 
 export async function carregarEstudo(topicoId: string): Promise<DadosEstudar | null> {
@@ -42,13 +44,19 @@ export async function carregarEstudo(topicoId: string): Promise<DadosEstudar | n
   if (!t) return null;
 
   const disc = (Array.isArray(t.disciplinas) ? t.disciplinas[0] : t.disciplinas) as { nome: string; cor: string | null } | null;
-  const [{ data: pai }, { data: leis }, { count }, { data: externas }] = await Promise.all([
+  const [{ data: pai }, { data: leis }, { count }, { data: externas }, { count: videos }] = await Promise.all([
     t.parent_id
       ? supabase.from("topicos_ementa").select("titulo").eq("id", t.parent_id).maybeSingle()
       : Promise.resolve({ data: null as { titulo: string } | null }),
     supabase.from("leis").select("id, titulo, sigla"),
     supabase.from("questoes").select("id", { count: "exact", head: true }).eq("topico_id", t.id),
     supabase.from("sessoes_estudo").select("notas").eq("topico_id", t.id).eq("tipo", "questoes").like("notas", "qexterno:%"),
+    supabase
+      .from("sessoes_estudo")
+      .select("id", { count: "exact", head: true })
+      .eq("topico_id", t.id)
+      .eq("tipo", "livre")
+      .eq("notas", NOTA_VIDEO_VISTO),
   ]);
   const questoesExternas = { feitas: 0, certas: 0 };
   for (const s of externas ?? []) {
@@ -96,5 +104,6 @@ export async function carregarEstudo(topicoId: string): Promise<DadosEstudar | n
     leiSeca,
     questoesNoBanco: count ?? 0,
     questoesExternas,
+    videoVisto: (videos ?? 0) > 0,
   };
 }

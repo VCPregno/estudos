@@ -9,3 +9,6 @@ export function lerQuestoesExternas(notas: string | null | undefined): { feitas:
   const m = notas?.match(/^qexterno:(\d+):(\d+)$/);
   return m ? { feitas: Number(m[1]), certas: Number(m[2]) } : null;
 }
+
+/** Sessão "livre" de 0 s que só marca que o vídeo do tópico já foi visto. */
+export const NOTA_VIDEO_VISTO = "video:visto";
