@@ -132,6 +132,15 @@ describe("assuntoNoGran", () => {
       "Comunicação dos Atos Processuais",
     );
   });
+  it("assunto de outra disciplina vem marcado", () => {
+    const r = assuntoNoGran(
+      "Extinção da punibilidade no processo e ação civil ex delicto (CPP, arts. 61 a 68)",
+    );
+    expect(r?.disciplina).toBe("Direito Processual Penal");
+    const penal = r?.assuntos.find((x) => x.disciplina === "Direito Penal");
+    expect(penal?.nome).toBe("Causas de Extinção da Punibilidade");
+    expect(r?.assuntos[0].disciplina).toBeUndefined();
+  });
   it("subtópico sem entrada usa o do tópico pai", () => {
     expect(assuntoNoGran("tabelas", "MS-Word")?.assuntos[0].nome).toBe(
       "Microsoft Word",

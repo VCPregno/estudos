@@ -15,6 +15,8 @@ export interface AssuntoGran {
   caminho: string;
   /** página do Gran com disciplina e assunto já filtrados */
   url: string;
+  /** disciplina do assunto no Gran, quando não é a do tópico */
+  disciplina?: string;
 }
 
 export interface AssuntosNoGran {
@@ -36,10 +38,16 @@ const PP = "Direito Processual Penal";
 const PT = "Língua Portuguesa";
 const RL = "Raciocínio Lógico";
 
-const a = (nome: string, caminho: string, slug: string): AssuntoGran => ({
+const a = (
+  nome: string,
+  caminho: string,
+  slug: string,
+  disciplina?: string,
+): AssuntoGran => ({
   nome,
   caminho,
   url: GRAN + slug,
+  ...(disciplina ? { disciplina } : {}),
 });
 
 /** Chave: o título do tópico sem a referência final entre parênteses. */
@@ -62,6 +70,11 @@ const TABELA: Record<string, AssuntosNoGran> = {
           "Jurisdição e ação",
           "Função jurisdicional",
           "direito-processual-civil-cpc-2015-jurisdicao-e-acao-402094",
+        ),
+        a(
+          "Condições da Ação",
+          "Ação",
+          "direito-processual-civil-cpc-2015-condicoes-da-acao-422653",
         ),
         a(
           "Limites da Jurisdição Nacional",
@@ -95,9 +108,14 @@ const TABELA: Record<string, AssuntosNoGran> = {
       disciplina: PC,
       assuntos: [
         a(
-          "Partes e dos Procuradores",
-          "Sujeitos do processo",
-          "direito-processual-civil-cpc-2015-partes-e-dos-procuradores-402107",
+          "Conceito e capacidade processual",
+          "Sujeitos do processo › Partes e dos Procuradores",
+          "direito-processual-civil-cpc-2015-conceito-e-capacidade-processual-422729",
+        ),
+        a(
+          "Deveres Processuais das Partes e dos procuradores",
+          "Sujeitos do processo › Partes e dos Procuradores",
+          "direito-processual-civil-cpc-2015-deveres-processuais-das-partes-e-dos-procuradores-422730",
         ),
         a(
           "Despesas Processuais",
@@ -171,6 +189,11 @@ const TABELA: Record<string, AssuntosNoGran> = {
           "Sujeitos do processo › Dos Auxiliares de Justiça (CPC)",
           "direito-processual-civil-cpc-2015-do-escrivao-do-chefe-de-secretaria-e-do-oficial-de-justica-422793",
         ),
+        a(
+          "Do Depositário e do Administrador",
+          "Sujeitos do processo › Dos Auxiliares de Justiça (CPC)",
+          "direito-processual-civil-cpc-2015-do-depositario-e-do-administrador-422795",
+        ),
       ],
     },
   "Ministério Público, Advocacia Pública, Defensoria e forma dos atos processuais, inclusive eletrônicos":
@@ -191,6 +214,11 @@ const TABELA: Record<string, AssuntosNoGran> = {
           "Da Defensoria Pública (CPC)",
           "Sujeitos do processo",
           "direito-processual-civil-cpc-2015-da-defensoria-publica-cpc-402127",
+        ),
+        a(
+          "Princípios dos Atos Processuais",
+          "Dos Atos Processuais › Conceito e Princípios dos Atos Processuais",
+          "direito-processual-civil-cpc-2015-principios-dos-atos-processuais-415641",
         ),
         a(
           "Prática Eletrônica de Atos Processuais",
@@ -310,6 +338,12 @@ const TABELA: Record<string, AssuntosNoGran> = {
           "Dos Procedimentos Especiais › Procedimentos Especiais de Jurisdição Contenciosa",
           "direito-processual-civil-cpc-2015-acoes-de-familia-402176",
         ),
+        a(
+          "Herança Jacente",
+          "Direito das Sucessões (Art. 1.784 ao 2.027) › Teoria Geral da Sucessão - Sucessão em geral (Art. 1.784 ao 1.828) › Jacência e Vacância",
+          "direito-civil-heranca-jacente-416316",
+          CI,
+        ),
       ],
     },
   "Execução: atos do oficial de justiça, responsabilidade patrimonial e entrega de coisa certa":
@@ -358,9 +392,14 @@ const TABELA: Record<string, AssuntosNoGran> = {
       disciplina: PC,
       assuntos: [
         a(
-          "Impugnações das Decisões Judiciais",
-          "Recursos",
-          "direito-processual-civil-cpc-2015-impugnacoes-das-decisoes-judiciais-415795",
+          "Aspectos Gerais dos Recursais",
+          "Recursos › Recursos",
+          "direito-processual-civil-cpc-2015-aspectos-gerais-dos-recursais-424455",
+        ),
+        a(
+          "Juízos de Admissibilidade e de Mérito",
+          "Recursos › Recursos",
+          "direito-processual-civil-cpc-2015-juizos-de-admissibilidade-e-de-merito-424505",
         ),
         a(
           "Da apelação",
@@ -407,6 +446,12 @@ const TABELA: Record<string, AssuntosNoGran> = {
         "Ação civil ex delicto",
         "Ação penal e ação civil ex delicto",
         "direito-processual-penal-acao-civil-ex-delicto-406625",
+      ),
+      a(
+        "Causas de Extinção da Punibilidade",
+        "Punibilidade",
+        "direito-penal-causas-de-extincao-da-punibilidade-413911",
+        PE,
       ),
     ],
   },
@@ -499,9 +544,19 @@ const TABELA: Record<string, AssuntosNoGran> = {
         "direito-processual-penal-momento-da-prisao-414653",
       ),
       a(
-        "Medidas cautelares diversas da prisão",
+        "Prisão e Emprego da Força",
+        "Da Prisão e da Liberdade Provisória",
+        "direito-processual-penal-prisao-e-emprego-da-forca-414659",
+      ),
+      a(
+        "Prisão especial e separação de presos provisórios",
+        "Da Prisão e da Liberdade Provisória",
+        "direito-processual-penal-prisao-especial-e-separacao-de-presos-provisorios-414661",
+      ),
+      a(
+        "A tutela cautelar no processo penal",
         "Medidas Cautelares",
-        "direito-processual-penal-medidas-cautelares-diversas-da-prisao-414626",
+        "direito-processual-penal-a-tutela-cautelar-no-processo-penal-414598",
       ),
     ],
   },
@@ -537,6 +592,11 @@ const TABELA: Record<string, AssuntosNoGran> = {
         "Procedimento comum",
         "Processo e procedimento",
         "direito-processual-penal-procedimento-comum-406686",
+      ),
+      a(
+        "Iudicium accusationis (ou sumário da culpa)",
+        "Processo e procedimento › Procedimentos Especiais › Procedimento especial dos crimes de competência do Tribunal do Júri › Procedimento bifásico do tribunal do júri",
+        "direito-processual-penal-iudicium-accusationis-ou-sumario-da-culpa-415037",
       ),
       a(
         "Organização do júri",
@@ -680,9 +740,9 @@ const TABELA: Record<string, AssuntosNoGran> = {
     disciplina: PE,
     assuntos: [
       a(
-        "Falsificação de Papéis Públicos",
-        "Crimes Contra a Fé Pública › Falsidade de Títulos e Outros Papéis Públicos",
-        "direito-penal-falsificacao-de-papeis-publicos-414049",
+        "Falsidade de Títulos e Outros Papéis Públicos",
+        "Crimes Contra a Fé Pública",
+        "direito-penal-falsidade-de-titulos-e-outros-papeis-publicos-406413",
       ),
       a(
         "Falsidade Documental",

@@ -183,7 +183,10 @@ const TABELA: Record<string, AulasNoCurso> = {
     disciplina: "Direito Administrativo",
     topico: "Tópico 1 – Estatuto dos Funcionários Públicos (Lei 10.261/68)",
     professor: "Marcos Girão",
-    aulas: [a(2, "Estatuto dos Funcionários Públicos Civis de SP II", "31:31")],
+    aulas: [
+      a(1, "Estatuto dos Funcionários Públicos Civis de SP", "37:06"),
+      a(2, "Estatuto dos Funcionários Públicos Civis de SP II", "31:31"),
+    ],
   },
   "Improbidade administrativa: enriquecimento ilícito e declaração de bens": {
     disciplina: "Direito Administrativo",
