@@ -17,7 +17,10 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { marcarTeoria } from "@/app/actions/ementa";
-import { registrarQuestoesExternas } from "@/app/actions/sessoes";
+import {
+  marcarVideoVisto,
+  registrarQuestoesExternas,
+} from "@/app/actions/sessoes";
 import { Button } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/primitives";
 import { useHidratado } from "@/components/timer/use-encerrar-sessao";
@@ -28,10 +31,10 @@ import {
   minutosTotais,
 } from "@/content/videoaulas";
 import type { DadosEstudar } from "@/lib/data/estudar";
+import { planejarBloco, type PlanoBloco } from "@/lib/estudo/plano-bloco";
 import type { ArtigoRecortado, Dispositivo } from "@/lib/leis/recorte";
 import { assuntoNoGran } from "@/lib/questoes/assuntos-gran";
 import { assuntoParaBusca, disciplinaNosBancos } from "@/lib/questoes/filtro";
-import { cn } from "@/lib/utils";
 import { useSessaoTimer } from "@/stores/sessao-timer";
 
 /** "**negrito**" vira <strong>; o resto é texto puro. */
@@ -112,9 +115,12 @@ const CORES_BLOCO = [1, 3, 4, 7, 2, 5, 6, 8];
 export function PaginaEstudar({
   dados,
   revisao: revisaoPelaLink = false,
+  minutos = null,
 }: {
   dados: DadosEstudar;
   revisao?: boolean;
+  /** tempo do bloco no Meu Dia (null se abriu de outro lugar) */
+  minutos?: number | null;
 }) {
   const { topico, resumo, leiSeca } = dados;
   const hidratado = useHidratado();
@@ -125,6 +131,27 @@ export function PaginaEstudar({
   const [certas, setCertas] = useState("");
   const [externas, setExternas] = useState(dados.questoesExternas);
   const [registrando, iniciarRegistro] = useTransition();
+  const [videoVisto, setVideoVisto] = useState(dados.videoVisto);
+  const [salvandoVideo, iniciarVideo] = useTransition();
+
+  function alternarVideo() {
+    const novo = !videoVisto;
+    setVideoVisto(novo);
+    iniciarVideo(async () => {
+      const r = await marcarVideoVisto({
+        topicoId: topico.id,
+        disciplinaId: topico.disciplinaId,
+        visto: novo,
+      });
+      if (!r.ok) {
+        setVideoVisto(!novo);
+        toast.error(r.erro);
+      } else if (novo)
+        toast.success(
+          "Anotado. Quando o tópico voltar, a página já abre no resumo e nas questões.",
+        );
+    });
+  }
 
   function registrar() {
     const f = Number(feitas);
@@ -165,6 +192,25 @@ export function PaginaEstudar({
   const noBanco = assuntoNoGran(topico.titulo, topico.pai);
   const noCurso = aulasNoCurso(topico.titulo, topico.pai);
   const buscas = buscasNoYoutube(assunto, topico.disciplina, topico.titulo);
+  const portugues = topico.disciplina === "Língua Portuguesa";
+  const plano: PlanoBloco | null =
+    minutos != null && !revisao
+      ? planejarBloco({
+          minutos,
+          disciplina: topico.disciplina,
+          videoVisto,
+          temAulaNoCurso: noCurso != null,
+        })
+      : null;
+  const metaQuestoes = revisao
+    ? "Faça 5."
+    : plano
+      ? plano.questoes === 0
+        ? "Hoje não: as questões ficam para a próxima vez deste tópico."
+        : `Faça umas ${plano.questoes} (cerca de ${String(plano.porQuestao).replace(".", ",")} min cada); cada erro, volte ao resumo ou ao artigo.`
+      : portugues
+        ? "Faça 8 a 10; cada erro, volte ao trecho do texto que responde."
+        : "Faça 10 a 15; cada erro, volte ao artigo e grife.";
 
   function alternarTeoria() {
     const nova = !teoria;
@@ -224,7 +270,21 @@ export function PaginaEstudar({
           opcional, para dar a partida
         </span>
       </h2>
-      {noCurso ? (
+      {videoVisto && (
+        <p className="mt-2 flex flex-wrap items-center gap-2 text-sm">
+          <Check className="size-4 text-emerald-600" />
+          Você já viu o vídeo deste tópico.
+          <button
+            type="button"
+            onClick={alternarVideo}
+            disabled={salvandoVideo}
+            className="text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground"
+          >
+            Desfazer
+          </button>
+        </p>
+      )}
+      {videoVisto ? null : noCurso ? (
         <div className="mt-2 flex flex-col gap-2 text-sm">
           <p>
             No curso grátis do Gran, em{" "}
@@ -259,6 +319,15 @@ export function PaginaEstudar({
                 <ExternalLink />
               </a>
             </Button>
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={alternarVideo}
+              disabled={salvandoVideo}
+            >
+              <Check />
+              Vi o vídeo
+            </Button>
           </div>
         </div>
       ) : (
@@ -276,10 +345,19 @@ export function PaginaEstudar({
                 </a>
               </Button>
             ))}
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={alternarVideo}
+              disabled={salvandoVideo}
+            >
+              <Check />
+              Vi o vídeo
+            </Button>
           </div>
         </div>
       )}
-      {noCurso && (
+      {noCurso && !videoVisto && (
         <p className="mt-2 text-xs text-muted-foreground">
           Sem o curso?{" "}
           <a
@@ -411,6 +489,87 @@ export function PaginaEstudar({
     </section>
   );
 
+  const textoDoBloco = (() => {
+    const proxima = `na próxima vez de ${topico.disciplina}`;
+    if (!plano)
+      return videoVisto
+        ? "Você já viu o vídeo deste tópico: hoje é resumo rápido e questões."
+        : null;
+    const b = `Bloco de ${plano.minutos} min`;
+    switch (plano.modo) {
+      case "so-video":
+        return `${b}, tópico novo: veja uma aula do vídeo e pare. Não feche o tópico; ele volta ${proxima} e aí vêm o resumo e as questões. Já conhece o assunto? Pule o vídeo: resumo rápido e umas ${Math.max(5, Math.floor((plano.minutos - 5) / plano.porQuestao))} questões.`;
+      case "direto-questoes":
+        return `${b}: em Português, vá direto às questões, umas ${plano.questoes}. Use o resumo só para conferir o que errar.`;
+      case "resumo-e-questoes":
+        return videoVisto
+          ? `${b}. Você já viu o vídeo: passe o olho no resumo (5 min) e faça umas ${plano.questoes} questões.`
+          : `${b}: resumo rápido (5 min) e umas ${plano.questoes} questões.`;
+      case "completo":
+        return videoVisto || portugues || !noCurso
+          ? `${b}: resumo, lei seca e umas ${plano.questoes} questões.`
+          : `${b}: dá para tudo. Uma aula do vídeo, resumo, lei seca e umas ${plano.questoes} questões.`;
+    }
+  })();
+  const avisoDoBloco = textoDoBloco ? (
+    <p className="rounded-lg border border-highlight/40 bg-highlight/10 px-4 py-3 text-sm">
+      <strong className="font-medium">Hoje:</strong> {textoDoBloco}
+    </p>
+  ) : null;
+
+  const fecharTopico = (
+    <div className="mt-4 border-t pt-4">
+      <p className="text-sm font-medium">Fechar o tópico</p>
+      {teoria ? (
+        <p className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+          <Check className="size-3.5 text-emerald-600" />
+          Teoria concluída; as revisões de 1, 7 e 30 dias estão agendadas.
+          <button
+            type="button"
+            onClick={alternarTeoria}
+            disabled={salvando}
+            className="underline underline-offset-2 hover:text-foreground"
+          >
+            Reabrir
+          </button>
+        </p>
+      ) : externas.feitas > 0 ? (
+        <>
+          <p className="mt-1 text-xs text-muted-foreground">
+            Fez as questões? Feche: o tópico sai da fila de teoria e entra nas
+            revisões (1, 7 e 30 dias).
+          </p>
+          <Button
+            size="sm"
+            className="mt-2"
+            onClick={alternarTeoria}
+            disabled={salvando}
+          >
+            <Check />
+            Concluir teoria
+          </Button>
+        </>
+      ) : (
+        <>
+          <p className="mt-1 text-xs text-muted-foreground">
+            Ainda não há questões registradas neste tópico. Se hoje foi só o
+            vídeo, deixe aberto: ele volta na próxima vez de {topico.disciplina}
+            .
+          </p>
+          <Button
+            size="sm"
+            variant="outline"
+            className="mt-2"
+            onClick={alternarTeoria}
+            disabled={salvando}
+          >
+            Concluir mesmo assim
+          </Button>
+        </>
+      )}
+    </div>
+  );
+
   const secaoQuestoes = (
     <section
       id="questoes"
@@ -487,10 +646,7 @@ export function PaginaEstudar({
               : "Este tópico não tem assunto próprio no Gran: filtre disciplina, banca e escolaridade e use a palavra-chave na busca. "}
             Quer só o que caiu no TJ-SP? Marque também a instituição. Pule prova
             de juiz, delegado, procurador, defensor e cartório: cobram além do
-            seu edital.{" "}
-            {revisao
-              ? "Faça 5."
-              : "Faça 10 a 15; cada erro, volte ao artigo e grife."}
+            seu edital. {metaQuestoes}
           </p>
           <Button asChild variant="outline" size="sm" className="mt-3">
             <a
@@ -559,6 +715,7 @@ export function PaginaEstudar({
               </Button>
             </form>
           </div>
+          {!revisao && fecharTopico}
         </div>
         <div className="rounded-lg border bg-card p-4">
           <h3 className="font-semibold">No seu banco</h3>
@@ -655,16 +812,6 @@ export function PaginaEstudar({
                 Sessão rodando (relógio no topo)
               </span>
             )}
-            {!revisao && (
-              <Button
-                variant={teoria ? "secondary" : "outline"}
-                onClick={alternarTeoria}
-                disabled={salvando}
-              >
-                <Check className={cn(!teoria && "opacity-40")} />
-                {teoria ? "Teoria concluída" : "Marcar teoria concluída"}
-              </Button>
-            )}
           </div>
         </div>
 
@@ -679,49 +826,54 @@ export function PaginaEstudar({
             </span>
           </p>
         ) : (
-          <ol className="grid gap-2 text-sm sm:grid-cols-3">
-            {[
-              {
-                n: 1,
-                href: "#resumo",
-                icone: BookOpenText,
-                titulo: "Resumo",
-                texto: "10 min. Entenda o mapa do tópico.",
-              },
-              {
-                n: 2,
-                href: "#lei-seca",
-                icone: Scale,
-                titulo: "Lei seca",
-                texto: "15 min. Só os artigos do edital.",
-              },
-              {
-                n: 3,
-                href: "#questoes",
-                icone: ListChecks,
-                titulo: "Questões",
-                texto: "20 min. Vunesp, deste assunto.",
-              },
-            ].map((p) => (
-              <li key={p.n}>
-                <a
-                  href={p.href}
-                  className="flex h-full items-start gap-3 rounded-lg border bg-card px-3 py-2.5 transition-colors hover:bg-muted/60"
-                >
-                  <span className="grid size-6 shrink-0 place-items-center rounded-full bg-muted text-xs font-bold">
-                    {p.n}
-                  </span>
-                  <span>
-                    <span className="flex items-center gap-1.5 font-medium">
-                      <p.icone className="size-4" />
-                      {p.titulo}
-                    </span>
-                    <span className="text-muted-foreground">{p.texto}</span>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ol>
+          <>
+            {avisoDoBloco}
+            {!plano && (
+              <ol className="grid gap-2 text-sm sm:grid-cols-3">
+                {[
+                  {
+                    n: 1,
+                    href: "#resumo",
+                    icone: BookOpenText,
+                    titulo: "Resumo",
+                    texto: "10 min. Entenda o mapa do tópico.",
+                  },
+                  {
+                    n: 2,
+                    href: "#lei-seca",
+                    icone: Scale,
+                    titulo: "Lei seca",
+                    texto: "15 min. Só os artigos do edital.",
+                  },
+                  {
+                    n: 3,
+                    href: "#questoes",
+                    icone: ListChecks,
+                    titulo: "Questões",
+                    texto: "20 min. Vunesp, deste assunto.",
+                  },
+                ].map((p) => (
+                  <li key={p.n}>
+                    <a
+                      href={p.href}
+                      className="flex h-full items-start gap-3 rounded-lg border bg-card px-3 py-2.5 transition-colors hover:bg-muted/60"
+                    >
+                      <span className="grid size-6 shrink-0 place-items-center rounded-full bg-muted text-xs font-bold">
+                        {p.n}
+                      </span>
+                      <span>
+                        <span className="flex items-center gap-1.5 font-medium">
+                          <p.icone className="size-4" />
+                          {p.titulo}
+                        </span>
+                        <span className="text-muted-foreground">{p.texto}</span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </>
         )}
       </header>
 
@@ -771,7 +923,7 @@ export function PaginaEstudar({
         </>
       ) : (
         <>
-          {secaoVideo}
+          {plano?.modo !== "direto-questoes" && secaoVideo}
           {secaoResumo}
           {secaoLeiSeca}
           {secaoQuestoes}
