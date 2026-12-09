@@ -13,6 +13,7 @@ import {
   RotateCcw,
   Scale,
   TriangleAlert,
+  Video,
 } from "lucide-react";
 import { toast } from "sonner";
 import { marcarTeoria } from "@/app/actions/ementa";
@@ -20,6 +21,12 @@ import { registrarQuestoesExternas } from "@/app/actions/sessoes";
 import { Button } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/primitives";
 import { useHidratado } from "@/components/timer/use-encerrar-sessao";
+import {
+  aulasNoCurso,
+  buscasNoYoutube,
+  CURSO_GRAN_URL,
+  minutosTotais,
+} from "@/content/videoaulas";
 import type { DadosEstudar } from "@/lib/data/estudar";
 import type { ArtigoRecortado, Dispositivo } from "@/lib/leis/recorte";
 import { assuntoNoGran } from "@/lib/questoes/assuntos-gran";
@@ -156,6 +163,8 @@ export function PaginaEstudar({
     revisaoPelaLink || (rodandoAqui && timer.contexto?.tipo === "revisao");
   const assunto = assuntoParaBusca(topico.titulo, topico.disciplina);
   const noBanco = assuntoNoGran(topico.titulo, topico.pai);
+  const noCurso = aulasNoCurso(topico.titulo, topico.pai);
+  const buscas = buscasNoYoutube(assunto, topico.disciplina, topico.titulo);
 
   function alternarTeoria() {
     const nova = !teoria;
@@ -198,6 +207,94 @@ export function PaginaEstudar({
         </ul>
       </div>
     ) : null;
+
+  const secaoVideo = (
+    <section
+      id="video"
+      aria-labelledby="titulo-video"
+      className="scroll-mt-20 rounded-lg border bg-card p-4"
+    >
+      <h2
+        id="titulo-video"
+        className="flex items-center gap-2 font-semibold tracking-tight"
+      >
+        <Video className="size-4" />
+        Videoaula{" "}
+        <span className="text-sm font-normal text-muted-foreground">
+          opcional, para dar a partida
+        </span>
+      </h2>
+      {noCurso ? (
+        <div className="mt-2 flex flex-col gap-2 text-sm">
+          <p>
+            No curso grátis do Gran, em{" "}
+            <strong className="font-medium">
+              {noCurso.disciplina} › {noCurso.topico}
+            </strong>
+            , com {noCurso.professor} ({minutosTotais(noCurso.aulas)} min no
+            total
+            {noCurso.parcial ? "; cobre só parte do tópico" : ""}):
+          </p>
+          <ul className="flex flex-col gap-0.5">
+            {noCurso.aulas.map((a) => (
+              <li key={a.n} className="flex gap-2">
+                <span className="w-14 shrink-0 text-muted-foreground tabular-nums">
+                  Aula {a.n}
+                </span>
+                <span className="min-w-0 flex-1">{a.titulo}</span>
+                <span className="shrink-0 text-muted-foreground tabular-nums">
+                  {a.duracao}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className="text-xs text-muted-foreground">
+            Em 1,5x, uma aula leva uns 20 min. Veja uma por sessão e siga para o
+            resumo; não precisa ver todas antes das questões.
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <Button asChild variant="outline" size="sm">
+              <a href={CURSO_GRAN_URL} target="_blank" rel="noreferrer">
+                Abrir o curso do Gran
+                <ExternalLink />
+              </a>
+            </Button>
+          </div>
+        </div>
+      ) : (
+        <div className="mt-2 flex flex-col gap-2 text-sm">
+          <p className="text-muted-foreground">
+            O curso grátis do Gran não tem aula deste tópico. Busque no YouTube,
+            de preferência com o mesmo professor da matéria:
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {buscas.map((b) => (
+              <Button key={b.url} asChild variant="outline" size="sm">
+                <a href={b.url} target="_blank" rel="noreferrer">
+                  {b.rotulo}
+                  <ExternalLink />
+                </a>
+              </Button>
+            ))}
+          </div>
+        </div>
+      )}
+      {noCurso && (
+        <p className="mt-2 text-xs text-muted-foreground">
+          Sem o curso?{" "}
+          <a
+            href={buscas[0].url}
+            target="_blank"
+            rel="noreferrer"
+            className="underline underline-offset-2 hover:text-foreground"
+          >
+            Buscar no YouTube
+          </a>
+          .
+        </p>
+      )}
+    </section>
+  );
 
   const secaoResumo = (
     <section
@@ -674,6 +771,7 @@ export function PaginaEstudar({
         </>
       ) : (
         <>
+          {secaoVideo}
           {secaoResumo}
           {secaoLeiSeca}
           {secaoQuestoes}
