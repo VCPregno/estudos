@@ -16,7 +16,8 @@ describe("assuntoParaBusca", () => {
     expect(assuntoParaBusca("Questões relacionadas a fatos políticos, econômicos, sociais e culturais", "Atualidades")).toBe("Atualidades");
   });
   it("disciplina com o nome dos bancos", () => {
-    expect(disciplinaNosBancos("Língua Portuguesa")).toBe("Português");
+    expect(disciplinaNosBancos("Língua Portuguesa")).toBe("Língua Portuguesa");
+    expect(disciplinaNosBancos("Atualidades")).toBe("Atualidades e Conhecimentos Gerais");
     expect(disciplinaNosBancos("Direito Penal")).toBe("Direito Penal");
   });
 });

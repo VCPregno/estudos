@@ -22,7 +22,7 @@ import { Input, Label } from "@/components/ui/primitives";
 import { useHidratado } from "@/components/timer/use-encerrar-sessao";
 import type { DadosEstudar } from "@/lib/data/estudar";
 import type { ArtigoRecortado, Dispositivo } from "@/lib/leis/recorte";
-import { assuntoNoQConcursos } from "@/lib/questoes/assuntos-qconcursos";
+import { assuntoNoGran } from "@/lib/questoes/assuntos-gran";
 import { assuntoParaBusca, disciplinaNosBancos } from "@/lib/questoes/filtro";
 import { cn } from "@/lib/utils";
 import { useSessaoTimer } from "@/stores/sessao-timer";
@@ -155,7 +155,7 @@ export function PaginaEstudar({
   const revisao =
     revisaoPelaLink || (rodandoAqui && timer.contexto?.tipo === "revisao");
   const assunto = assuntoParaBusca(topico.titulo, topico.disciplina);
-  const noBanco = assuntoNoQConcursos(topico.titulo);
+  const noBanco = assuntoNoGran(topico.titulo, topico.pai);
 
   function alternarTeoria() {
     const nova = !teoria;
@@ -173,9 +173,7 @@ export function PaginaEstudar({
   function copiarAssunto() {
     void navigator.clipboard?.writeText(assunto).then(
       () =>
-        toast.success(
-          "Palavra-chave copiada. Use na busca do QConcursos.",
-        ),
+        toast.success("Palavra-chave copiada. Use na busca do Gran Questões."),
       () => toast.error("Não deu para copiar."),
     );
   }
@@ -330,7 +328,7 @@ export function PaginaEstudar({
       </h2>
       <div className="grid gap-4 md:grid-cols-2">
         <div className="rounded-lg border bg-card p-4">
-          <h3 className="font-semibold">No QConcursos</h3>
+          <h3 className="font-semibold">No Gran Questões</h3>
           <dl className="mt-2 grid grid-cols-[auto_1fr] items-start gap-x-3 gap-y-1.5 text-sm">
             <dt className="text-muted-foreground">Disciplina</dt>
             <dd className="font-medium">
@@ -345,10 +343,23 @@ export function PaginaEstudar({
             </dt>
             <dd className="min-w-0">
               {noBanco ? (
-                <ul className="flex flex-col gap-1">
+                <ul className="flex flex-col gap-1.5">
                   {noBanco.assuntos.map((a) => (
-                    <li key={a} className="font-medium">
-                      {a}
+                    <li key={a.url}>
+                      <a
+                        href={a.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 font-medium underline-offset-2 hover:underline"
+                      >
+                        {a.nome}
+                        <ExternalLink className="size-3 shrink-0 text-muted-foreground" />
+                      </a>
+                      {a.caminho && (
+                        <span className="block text-xs text-muted-foreground">
+                          em {a.caminho}
+                        </span>
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -370,28 +381,30 @@ export function PaginaEstudar({
             </dd>
             <dt className="text-muted-foreground">Banca</dt>
             <dd className="font-medium">Vunesp</dd>
-            <dt className="text-muted-foreground">Órgão</dt>
-            <dd className="font-medium">TJ-SP</dd>
+            <dt className="text-muted-foreground">Escolaridade</dt>
+            <dd className="font-medium">Superior</dd>
           </dl>
           <p className="mt-2 text-xs text-muted-foreground">
             {noBanco
-              ? 'Nomes exatos da árvore de assuntos do QConcursos ("›" é um subassunto dentro do assunto). '
-              : "Este tópico não tem assunto próprio no QConcursos: filtre disciplina, banca e órgão e use a palavra-chave na busca. "}
-            Veio pouca questão? Tire o órgão e filtre{" "}
-            <strong className="text-foreground">escolaridade superior</strong>.
-            Pule prova de juiz, delegado, procurador, defensor e cartório:
-            cobram além do seu edital.{" "}
+              ? "Clique no assunto: o Gran abre com disciplina e assunto já marcados. Lá, acrescente banca Vunesp e escolaridade superior e clique em Filtrar questões. "
+              : "Este tópico não tem assunto próprio no Gran: filtre disciplina, banca e escolaridade e use a palavra-chave na busca. "}
+            Quer só o que caiu no TJ-SP? Marque também a instituição. Pule prova
+            de juiz, delegado, procurador, defensor e cartório: cobram além do
+            seu edital.{" "}
             {revisao
               ? "Faça 5."
               : "Faça 10 a 15; cada erro, volte ao artigo e grife."}
           </p>
           <Button asChild variant="outline" size="sm" className="mt-3">
             <a
-              href="https://www.qconcursos.com/questoes-de-concursos/questoes"
+              href={
+                noBanco?.assuntos[0]?.url ??
+                "https://questoes.grancursosonline.com.br/questoes-de-concursos"
+              }
               target="_blank"
               rel="noreferrer"
             >
-              Abrir o QConcursos
+              Abrir o Gran Questões
               <ExternalLink />
             </a>
           </Button>

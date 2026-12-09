@@ -25,7 +25,7 @@ export interface DadosEstudar {
     aviso: string | null;
   } | null;
   questoesNoBanco: number;
-  /** questões feitas fora do app (QConcursos) e registradas neste tópico */
+  /** questões feitas fora do app (Gran Questões) e registradas neste tópico */
   questoesExternas: { feitas: number; certas: number };
 }
 

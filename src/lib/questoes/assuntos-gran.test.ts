@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { assuntoNoQConcursos } from "./assuntos-qconcursos";
+import { assuntoNoGran } from "./assuntos-gran";
 
 // títulos como estão na ementa do TJ-SP
 const COM_EQUIVALENTE = [
@@ -83,35 +83,75 @@ const COM_EQUIVALENTE = [
   "Colocação pronominal.",
   "Crase.",
   "Pontuação.",
+  "Medidas de segurança, publicidade dos atos e contagem de prazos (CPP, arts. 762, 763, 792, 798 e 798-A)",
+  "Estatuto dos Funcionários Públicos de SP: conceitos, cargos e provimento (Lei 10.261/68, arts. 1º, 3º, 4º, 11, 13 e 14)",
+  "Estatuto de SP: posse, exercício e demais artigos do edital (Lei 10.261/68, arts. 46, 47, 57, 78, 110, 120, 127 e 176)",
+  "Estatuto de SP: deveres, proibições e penalidades (Lei 10.261/68, arts. 241 a 243 e 251)",
+  "Operações com números reais.",
+  "Mínimo múltiplo comum e máximo divisor comum.",
+  "Razão e proporção.",
+  "Porcentagem.",
+  "Regra de três simples e composta.",
+  "Média aritmética simples e ponderada.",
+  "Juros simples.",
+  "Equação do 1.º e 2.º graus.",
+  "Sistema de equações do 1.º grau.",
+  "Relação entre grandezas: tabelas e gráficos.",
+  "Sistemas de medidas usuais.",
+  "Noções de geometria: forma, perímetro, área, volume, ângulo, teorema de Pitágoras.",
+  "Resolução de situações-problema.",
+  "MS-Windows 10 ou superior",
+  "MS-Word",
+  "MS-Excel",
+  "MS-Teams",
+  "OneDrive",
+  "Correio Eletrônico",
+  "Internet",
+  "Questões relacionadas a fatos políticos, econômicos, sociais e culturais, nacionais e internacionais, divulgados a partir do 1º semestre de 2026 na mídia local e/ou nacional",
+  "Artigos 1º a 13; 34 a 38; 79 a 87 da Lei n.º 13.146/2015 – Estatuto da Pessoa com Deficiência, com as alterações vigentes até a publicação deste edital.",
 ];
+const GRAN = "https://questoes.grancursosonline.com.br/questoes-de-concursos/";
 
-describe("assuntoNoQConcursos", () => {
-  it("todo tópico de Direito e Português tem equivalente conferido", () => {
-    const faltando = COM_EQUIVALENTE.filter((t) => !assuntoNoQConcursos(t));
+describe("assuntoNoGran", () => {
+  it("todo tópico com assunto no Gran tem equivalente", () => {
+    const faltando = COM_EQUIVALENTE.filter((t) => !assuntoNoGran(t));
     expect(faltando).toEqual([]);
   });
-  it("usa os nomes do QConcursos", () => {
-    expect(
-      assuntoNoQConcursos(
-        "Normas fundamentais do processo civil (CPC, arts. 1º a 11)",
-      ),
-    ).toEqual({
-      disciplina:
-        "Direito Processual Civil - Novo Código de Processo Civil - CPC 2015",
-      assuntos: ["Princípios Gerais do Processo"],
-    });
-    expect(
-      assuntoNoQConcursos(
-        "Ação penal pública e privada, representação, queixa, renúncia e perdão (CP, arts. 100 a 106)",
-      )?.assuntos,
-    ).toEqual(["Ação penal"]);
+  it("usa o nome exato do Gran e leva o link do filtro", () => {
+    const r = assuntoNoGran(
+      "Normas fundamentais do processo civil (CPC, arts. 1º a 11)",
+    );
+    expect(r?.disciplina).toBe("Direito Processual Civil - CPC 2015");
+    expect(r?.assuntos[0].nome).toBe(
+      "Normas fundamentais e aplicação das normas processuais civis",
+    );
+    expect(r?.assuntos[0].url.startsWith(GRAN)).toBe(true);
+    const intim = assuntoNoGran("Intimações (CPC, arts. 269 a 275)");
+    expect(intim?.assuntos[0].nome).toBe("Intimação");
+    expect(intim?.assuntos[0].caminho).toContain(
+      "Comunicação dos Atos Processuais",
+    );
   });
-  it("sem equivalente conferido devolve null", () => {
+  it("subtópico sem entrada usa o do tópico pai", () => {
+    expect(assuntoNoGran("tabelas", "MS-Word")?.assuntos[0].nome).toBe(
+      "Microsoft Word",
+    );
+    expect(assuntoNoGran("uso de fórmulas", "MS-Excel")?.assuntos[0].nome).toBe(
+      "Microsoft Excel",
+    );
+  });
+  it("sem equivalente devolve null", () => {
     expect(
-      assuntoNoQConcursos(
-        "Lei n.º 6.830/1980 (artigos 1º; 2º; 7º; 8º; 11; 37)",
+      assuntoNoGran("Lei n.º 6.830/1980 (artigos 1º; 2º; 7º; 8º; 11; 37)"),
+    ).toBeNull();
+    expect(
+      assuntoNoGran(
+        "Tomo I – Capítulo I: (art. 1º a 4º)",
+        "Normas Judiciais da Corregedoria Geral da Justiça (disponíveis no portal do Tribunal de Justiça)",
       ),
     ).toBeNull();
-    expect(assuntoNoQConcursos("Operações com números reais.")).toBeNull();
+    expect(
+      assuntoNoGran("Prepostos e gerente (CC, arts. 1.169 a 1.173)"),
+    ).toBeNull();
   });
 });
